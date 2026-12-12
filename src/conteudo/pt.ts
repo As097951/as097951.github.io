@@ -366,8 +366,7 @@ export const pt = {
   },
   rodape: "Site construído com spec-driven development e IA.",
   cookies: {
-    texto:
-      "Uso cookies do PostHog para saber quantas pessoas visitam o site e de onde vêm. Nada é medido sem o seu ok.",
+    texto: "Este site usa cookies para melhorar a sua experiência.",
     aceitar: "Aceitar",
     recusar: "Recusar",
     preferencias: "Preferências de cookies",
