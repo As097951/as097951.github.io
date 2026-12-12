@@ -22,7 +22,7 @@ const setupGuiado: Case = {
   etapas: ["Discovery", "Protótipo", "v0 em produção"],
   titulo: "Setup guiado: menos adivinhação no primeiro dia",
   resumo:
-    "Como uma ideia minha, nascida de uma métrica de onboarding, virou uma tela em produção.",
+    "Uma ideia minha para reduzir o Time to First Value do onboarding, do discovery à v0 em produção.",
   secoes: [
     {
       titulo: "O problema",
@@ -114,7 +114,7 @@ const esteSite: Case = {
   etapas: ["Spec", "IA", "Medição"],
   titulo: "Este site: construído com IA, a partir de uma spec",
   resumo:
-    "Por que escrevi requisitos, design e tarefas antes de qualquer linha de código.",
+    "Spec-driven development na prática: requisitos, design e tarefas antes do código, com medição real no PostHog.",
   secoes: [
     {
       titulo: "Por que construir assim",
@@ -193,9 +193,9 @@ export const pt = {
     cargoLinha1: "Product",
     cargoLinha2: "Manager",
     area: "SaaS financeiro B2B",
-    vaga: "Em busca de vaga como PM Júnior ou Pleno.",
+    vaga: "Aberto a vagas de PM Júnior ou Pleno em SaaS B2B e fintech.",
     resumo:
-      "Comecei no atendimento ao cliente, virei referência em colocar empresas para rodar e fui para produto consertar os pontos onde elas travavam.",
+      "Vim do onboarding de clientes para produto. Por isso desenho a partir de onde o cliente trava: ativação, primeira impressão e retenção.",
     iniciais: "GI",
     botoes: {
       linkedin: "LinkedIn",
@@ -265,7 +265,7 @@ export const pt = {
       {
         nome: "Konova FIT",
         descricao:
-          "App de academia para personal trainers e alunos. O personal monta a ficha de treino e acompanha a evolução de cada aluno. O aluno segue a ficha, registra o treino e vê o próprio progresso.",
+          "App de academia para personal trainers e alunos. O personal monta a ficha de treino e acompanha a evolução de cada aluno. O aluno segue a ficha, registra o treino e vê o próprio progresso. Estou construindo de ponta a ponta: produto, design e código.",
         tecnologias: "Expo, TypeScript e Supabase.",
         selo: "No ar em janeiro",
       },
