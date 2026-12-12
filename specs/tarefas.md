@@ -87,6 +87,8 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 - [x] **T21. Ícones**: contatos, ferramentas e habilidades. Atende: design 13.
 - [x] **T22. Animações com propósito**: as 7 da seção 13 do design, com movimento reduzido. Atende: design 13.
 
+- [x] **T23. Animações de fit alto**: as 9 da seção 14 do design. Atende: design 14.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

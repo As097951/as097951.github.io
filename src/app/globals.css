@@ -1029,3 +1029,268 @@ a.bento-card:focus-visible:not(.bento-principal) {
     transition: transform 0.2s ease-out;
   }
 }
+
+/* ================= Animações de fit alto (design 14) ================= */
+
+/* 2. Título letra por letra, e encolhe ao sair da apresentação */
+.letra {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letra {
+    animation: letra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(120ms + var(--i) * 40ms);
+  }
+  @supports (animation-timeline: view()) {
+    .apresentacao-cargo {
+      animation: encolher linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+      transform-origin: left center;
+    }
+  }
+}
+@keyframes letra {
+  from {
+    opacity: 0;
+    transform: translateY(40%) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes encolher {
+  to {
+    transform: scale(0.85);
+    opacity: 0.3;
+  }
+}
+
+/* 3. Sublinhado à mão e assinatura que se desenham */
+.linha-destaque {
+  position: relative;
+  width: fit-content;
+}
+.sublinhado {
+  position: absolute;
+  left: 0;
+  bottom: -0.1em;
+  width: 100%;
+  height: 0.18em;
+  overflow: visible;
+}
+.sublinhado path {
+  fill: none;
+  stroke: var(--destaque);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.assinatura {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 12px 0 4px;
+  overflow: visible;
+}
+.assinatura text {
+  font-family: var(--font-assinatura), cursive;
+  font-size: 56px;
+  fill: var(--destaque);
+  stroke: var(--destaque);
+  stroke-width: 0.6;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sublinhado path {
+    animation: desenhar-traco 0.9s ease-out 0.9s both;
+  }
+  .assinatura text {
+    animation:
+      desenhar-assinatura 1.6s ease-in-out 1.2s both,
+      preencher 0.6s ease-out 2.6s both;
+  }
+}
+@keyframes desenhar-traco {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes desenhar-assinatura {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes preencher {
+  from {
+    fill-opacity: 0;
+  }
+  to {
+    fill-opacity: 1;
+  }
+}
+
+/* 1 e 4. Scrollytelling: etapas com mais espaço, ano grande e desenho de traço */
+.linha-tempo {
+  gap: 4.5rem;
+}
+.etapa-ano {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  letter-spacing: -0.03em;
+}
+.desenho {
+  color: var(--destaque);
+  flex: none;
+}
+.desenho * {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .desenho * {
+      animation: desenhar-icone linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+@keyframes desenhar-icone {
+  from {
+    stroke-dashoffset: 80;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 5. Ícones das habilidades que se desenham ao abrir */
+@media (prefers-reduced-motion: no-preference) {
+  .acordeao details[open] .desenho-ao-abrir * {
+    stroke-dasharray: 80;
+    animation: desenhar-icone 0.7s ease-out both;
+  }
+  .acordeao details[open] .icone-area {
+    color: var(--destaque);
+  }
+}
+
+/* 6. Copiar e-mail */
+.copiar-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1rem;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out;
+}
+.copiar-email:hover,
+.copiar-email:focus-visible {
+  border-color: var(--texto-secundario);
+}
+.copiar-icone {
+  display: grid;
+  color: var(--texto-secundario);
+}
+.copiar-email[data-copiado="true"] .copiar-icone,
+.copiar-status {
+  color: var(--destaque);
+}
+.copiar-status {
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copiar-email[data-copiado="true"] .copiar-icone {
+    animation: pop 0.3s ease-out;
+  }
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* 6. Sol que vira lua */
+.tema-icones {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.tema-icones svg {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.4s ease-out,
+    opacity 0.3s ease-out;
+}
+.tema-icones[data-tema-atual="escuro"] .tema-lua,
+.tema-icones[data-tema-atual="claro"] .tema-sol {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* 8. Prévia das etapas do case no hover e no foco */
+.previa {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.previa li {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+.bento-card:not(.bento-principal) .previa li {
+  color: var(--texto-secundario);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .previa li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.25s ease-out;
+    transition-delay: calc(var(--n, 0) * 60ms);
+  }
+  .previa li:nth-child(2) {
+    --n: 1;
+  }
+  .previa li:nth-child(3) {
+    --n: 2;
+  }
+  a.bento-card:hover .previa li,
+  a.bento-card:focus-visible .previa li {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
+/* 9. Card que vira página: transição mais longa e suave */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* As letras animadas não podem quebrar a palavra no meio. */
+.apresentacao-cargo .linha {
+  white-space: nowrap;
+}

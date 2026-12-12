@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Caveat, Inter } from "next/font/google";
 import { BotaoCookies, Medicao } from "@/componentes/Medicao";
 import { Topo } from "@/componentes/Topo";
 import { obterTextos } from "@/conteudo";
@@ -9,6 +9,13 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500"],
+});
+
+// Fonte manuscrita só para a assinatura "Idalgo" (design 14).
+const caveat = Caveat({
+  variable: "--font-assinatura",
+  subsets: ["latin"],
+  weight: ["500"],
 });
 
 const textos = obterTextos();
@@ -25,7 +32,7 @@ const scriptPreferencias = `(function(){try{var h=document.documentElement,t=loc
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptPreferencias }} />
       </head>

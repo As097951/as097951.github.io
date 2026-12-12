@@ -19,14 +19,24 @@ export function Apresentacao({ textos }: { textos: Textos }) {
           {t.saudacao}
         </p>
         <h1 id="titulo-apresentacao" className="apresentacao-cargo">
-          <span className="sr-only">{t.nome}, </span>
-          <span className="linha entrada" style={{ "--ordem": 1 } as React.CSSProperties}>
-            {t.cargoLinha1}
-          </span>{" "}
-          <span className="linha linha-destaque entrada" style={{ "--ordem": 2 } as React.CSSProperties}>
-            {t.cargoLinha2}
+          <span className="sr-only">
+            {t.nome}, {t.cargoLinha1} {t.cargoLinha2}
+          </span>
+          <span className="linha" aria-hidden="true">
+            <Letras texto={t.cargoLinha1} inicio={0} />
+          </span>
+          <span className="linha linha-destaque" aria-hidden="true">
+            <Letras texto={t.cargoLinha2} inicio={t.cargoLinha1.length} />
+            <svg className="sublinhado" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 14 C 60 4, 120 18, 180 9 S 270 6, 296 12" pathLength={1} />
+            </svg>
           </span>
         </h1>
+        <svg className="assinatura" viewBox="0 0 220 70" role="img" aria-label="Idalgo">
+          <text x="6" y="52">
+            Idalgo
+          </text>
+        </svg>
         <p className="apresentacao-area entrada" style={{ "--ordem": 3 } as React.CSSProperties}>{t.area}</p>
         <p className="apresentacao-vaga entrada" style={{ "--ordem": 3 } as React.CSSProperties}>{t.vaga}</p>
         <p className="apresentacao-resumo entrada" style={{ "--ordem": 4 } as React.CSSProperties}>{t.resumo}</p>
@@ -50,5 +60,19 @@ export function Apresentacao({ textos }: { textos: Textos }) {
         )}
       </div>
     </section>
+  );
+}
+
+// Cada letra entra em sequência (design 14, item 2). O texto lido pelo leitor
+// de tela fica no span sr-only do título.
+function Letras({ texto, inicio }: { texto: string; inicio: number }) {
+  return (
+    <>
+      {texto.split("").map((letra, i) => (
+        <span key={i} className="letra" style={{ "--i": inicio + i } as React.CSSProperties}>
+          {letra}
+        </span>
+      ))}
+    </>
   );
 }

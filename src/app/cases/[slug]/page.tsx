@@ -32,10 +32,9 @@ export default async function PaginaCase({ params }: PageProps<"/cases/[slug]">)
           {textos.cases.voltar}
         </Link>
       </p>
+      <ViewTransition name={`case-${c.slug}`}>
       <article>
-        <ViewTransition name={`case-${c.slug}`}>
-          <h1>{c.titulo}</h1>
-        </ViewTransition>
+        <h1>{c.titulo}</h1>
         {c.secoes.map((s) => (
           <section key={s.titulo}>
             <h2>{s.titulo}</h2>
@@ -53,6 +52,7 @@ export default async function PaginaCase({ params }: PageProps<"/cases/[slug]">)
           </section>
         ))}
       </article>
+      </ViewTransition>
     </main>
   );
 }

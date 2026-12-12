@@ -11,6 +11,7 @@ export type SecaoCase = { titulo: string; blocos: Bloco[] };
 
 export type Case = {
   slug: string;
+  etapas: string[];
   titulo: string;
   resumo: string;
   secoes: SecaoCase[];
@@ -18,6 +19,7 @@ export type Case = {
 
 const setupGuiado: Case = {
   slug: "setup-guiado",
+  etapas: ["Discovery", "Protótipo", "v0 em produção"],
   titulo: "Setup guiado: menos adivinhação no primeiro dia",
   resumo:
     "Como uma ideia minha, nascida de uma métrica de onboarding, virou uma tela em produção.",
@@ -109,6 +111,7 @@ const setupGuiado: Case = {
 
 const esteSite: Case = {
   slug: "este-site",
+  etapas: ["Spec", "IA", "Medição"],
   titulo: "Este site: construído com IA, a partir de uma spec",
   resumo:
     "Por que escrevi requisitos, design e tarefas antes de qualquer linha de código.",
@@ -208,6 +211,7 @@ export const pt = {
       {
         ano: "2019",
         onde: "Omie",
+        icone: "Backpack",
         papel: "Aprendiz de Customer Success",
         texto:
           "Entrei como aprendiz sem saber o que era uma empresa, o que era Customer Success, nem o que era trabalho. Fui pegando gosto pelo processo e pelo propósito: ajudar empresas brasileiras a se organizarem com um ERP. Desde cedo eu sabia aonde queria chegar: virar analista de implantação.",
@@ -215,6 +219,7 @@ export const pt = {
       {
         ano: "2022",
         onde: "Omie",
+        icone: "Trophy",
         papel: "Analista de implantação",
         texto:
           "Cheguei lá. No primeiro mês, fiquei em 1º lugar entre os especialistas que mais implantaram clientes. Depois passei a atender clientes enterprise e recebi o prêmio Perpetual Learning, entre mais de 600 colaboradores.",
@@ -222,6 +227,7 @@ export const pt = {
       {
         ano: "2024",
         onde: "Kamino",
+        icone: "Plane",
         papel: "Customer Success Manager",
         texto:
           "Assumi a carteira dos maiores clientes novos da empresa. Ganhei o troféu de menor Time to First Value (TFV) de implantação e cheguei a viajar para outro estado para visitar um dos maiores clientes.",
@@ -229,6 +235,7 @@ export const pt = {
       {
         ano: "2026",
         onde: "Kamino",
+        icone: "ClipboardList",
         papel: "Product Manager",
         texto:
           "Eu conhecia cada ponto fraco do sistema e cada lugar onde o cliente travava. Isso me levou para produto, onde ajudei a corrigir jornadas, principalmente a entrada do cliente e a primeira impressão, e a melhorar a retenção. Também participei da reconstrução da plataforma, com IA no centro.",
@@ -236,6 +243,7 @@ export const pt = {
       {
         ano: "Hoje",
         onde: "",
+        icone: "Compass",
         papel: "Próxima vaga",
         texto:
           "Estou procurando minha próxima vaga como PM. Um PM hands-on e proativo, que entende o cliente por dentro e põe a mão na massa: escrevo a spec, testo e construo com IA.",
@@ -417,6 +425,8 @@ export const pt = {
     faixa: "Ferramentas que uso no dia a dia",
     email: "gustavo.idalgo77@gmail.com",
     linkedin: "LinkedIn",
+    copiar: "Copiar e-mail",
+    copiado: "Copiado",
   },
   rodape: "Site construído com spec-driven development e IA.",
   cookies: {

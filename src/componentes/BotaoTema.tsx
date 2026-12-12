@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import type { Textos } from "@/conteudo/pt";
 
@@ -50,7 +51,10 @@ export function BotaoTema({ textos }: { textos: Textos["tema"] }) {
       title={rotulo}
       className="botao-tema"
     >
-      <span aria-hidden="true">{tema === "escuro" ? "☀" : "☾"}</span>
+      <span className="tema-icones" data-tema-atual={tema ?? "claro"} aria-hidden="true">
+        <Sun size={18} className="tema-sol" />
+        <Moon size={18} className="tema-lua" />
+      </span>
     </button>
   );
 }

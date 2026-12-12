@@ -1,6 +1,19 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { ChartColumn, ListChecks, Route, Search, Terminal, Users } from "lucide-react";
+import {
+  Backpack,
+  ChartColumn,
+  ClipboardList,
+  Compass,
+  ListChecks,
+  Plane,
+  Route,
+  Search,
+  Terminal,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { CopiarEmail } from "./CopiarEmail";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { links } from "@/conteudo";
@@ -8,6 +21,7 @@ import { Contatos } from "./Contatos";
 import { LogoFerramenta } from "./Icones";
 
 const iconesArea = { Search, Route, ListChecks, ChartColumn, Users, Terminal };
+const iconesEtapa = { Backpack, Trophy, Plane, ClipboardList, Compass };
 const temCurriculo = existsSync(path.join(process.cwd(), "public", "curriculo.pdf"));
 import type { Textos } from "@/conteudo/pt";
 
@@ -23,20 +37,24 @@ export function Cases({
       <h2 id="titulo-cases">{textos.titulo}</h2>
       <div className="bento">
         {textos.itens.map((c, i) => (
+          <ViewTransition key={c.slug} name={`case-${c.slug}`}>
           <Link
-            key={c.slug}
             href={`/cases/${c.slug}/`}
             className={`bento-card surgir ${i === 0 ? "bento-principal" : ""}`}
           >
             {i === 0 && <span className="bento-rotulo">{textos.destaque}</span>}
-            <ViewTransition name={`case-${c.slug}`}>
-              <h3>{c.titulo}</h3>
-            </ViewTransition>
+            <h3>{c.titulo}</h3>
             <p>{c.resumo}</p>
+            <ul className="previa" aria-label="Etapas do case">
+              {c.etapas.map((e) => (
+                <li key={e}>{e}</li>
+              ))}
+            </ul>
             <span className="link-seta" aria-hidden="true">
               {textos.lerCase}
             </span>
           </Link>
+          </ViewTransition>
         ))}
         {projetos.itens.map((p) => (
           <article key={p.nome} className="bento-card bento-projeto surgir">
@@ -60,7 +78,10 @@ export function Historia({ textos }: { textos: Textos["historia"] }) {
       <ol className="linha-tempo">
         {textos.etapas.map((e) => (
           <li key={e.ano + e.papel} className="etapa">
-            <p className="etapa-ano">{e.ano}</p>
+            <p className="etapa-ano">
+              <IconeEtapa nome={e.icone} />
+              {e.ano}
+            </p>
             <div>
               <h3>
                 {e.papel}
@@ -77,7 +98,12 @@ export function Historia({ textos }: { textos: Textos["historia"] }) {
 
 function IconeArea({ nome }: { nome: string }) {
   const Icone = iconesArea[nome as keyof typeof iconesArea];
-  return Icone ? <Icone size={20} aria-hidden="true" className="icone-area" /> : null;
+  return Icone ? <Icone size={20} aria-hidden="true" className="icone-area desenho-ao-abrir" /> : null;
+}
+
+function IconeEtapa({ nome }: { nome: string }) {
+  const Icone = iconesEtapa[nome as keyof typeof iconesEtapa];
+  return Icone ? <Icone size={32} strokeWidth={1.5} aria-hidden="true" className="desenho" /> : null;
 }
 
 export function Habilidades({ textos }: { textos: Textos["habilidades"] }) {
@@ -236,6 +262,7 @@ export function Contato({
           curriculo={temCurriculo}
           rotulos={rotulos}
         />
+        <CopiarEmail email={textos.email} rotulo={textos.copiar} confirmacao={textos.copiado} />
       </div>
     </section>
   );

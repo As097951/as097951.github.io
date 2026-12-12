@@ -233,3 +233,17 @@ Animações (todas paradas e visíveis para quem pede menos movimento):
 5. Acordeão que abre suave.
 6. Ponto de "disponível" pulsando devagar.
 7. Ícones com um pequeno movimento ao passar o mouse.
+
+## 14. Animações de fit alto (aprovado em 2026-12-12)
+
+Referência: lista de exemplos de animação da SVGator. Todas ficam paradas e visíveis para quem pede menos movimento.
+
+1. **Scrollytelling:** cada etapa da história ganha espaço e um ano grande, e se revela conforme a rolagem.
+2. **Tipografia expressiva:** "PRODUCT MANAGER" entra letra por letra e encolhe um pouco quando a pessoa rola para fora da apresentação. O título continua sendo texto para o leitor de tela.
+3. **Desenho que se faz sozinho:** a assinatura "Idalgo" se desenha na apresentação, e um sublinhado à mão se desenha embaixo de "MANAGER". Exceção à regra de fonte: a assinatura usa uma fonte manuscrita (Caveat), só nela.
+4. **Desenhos de traço na história:** cada etapa tem um ícone de traço que se desenha ao aparecer (mochila, troféu, avião, prancheta e bússola).
+5. **Ícones animados:** os ícones das habilidades se desenham ao abrir a área.
+6. **Microinterações:** botão para copiar o e-mail com a confirmação "Copiado"; o sol vira lua no botão de tema.
+7. **Apresentação animada:** junta os itens 2 e 3.
+8. **Prévia no hover:** os cards dos cases mostram as etapas do case ao passar o mouse ou focar pelo teclado. Em telas de toque, a prévia fica sempre visível.
+9. **Card que vira página:** ao abrir um case, o card cresce até virar a página do case.
