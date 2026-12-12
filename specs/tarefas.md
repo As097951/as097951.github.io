@@ -91,6 +91,8 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 
 - [x] **T24. Animações de fit médio**: as 5 da seção 15 do design. Atende: design 15.
 
+- [x] **T25. Acabamento de animação**: as 7 correções da seção 17 do design. Atende: design 17.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

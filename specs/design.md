@@ -264,3 +264,15 @@ Ficam para quando as fotos chegarem: mídia mista (fotos com traços por cima) e
 ## 16. Ferramentas em cartões (revisado em 2026-12-12)
 
 As ferramentas ficam em cartões por grupo (gestão, design, dados, técnico e IA), em grade. Ferramenta sem logo no Simple Icons ganha a inicial num quadradinho, para manter o alinhamento.
+
+## 17. Acabamento com as regras do Emil Kowalski (aprovado em 2026-12-12)
+
+Revisão guiada pelas skills de [emilkowalski/skills](https://github.com/emilkowalski/skills) (licença MIT), de Emil Kowalski.
+
+1. **Curvas padronizadas:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` para o que entra e responde, e `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` para o que se move ou se desenha. `linear` só para movimento contínuo (faixa e rolagem).
+2. **Resposta ao clique:** botões e ícones afundam para `scale(0.97)` ao pressionar, e os cards para `scale(0.99)`.
+3. **Hover só com mouse:** em telas de toque, os efeitos de hover são desfeitos, para nada ficar "grudado" depois do toque.
+4. **Menos fade-in:** só a apresentação, os cases e a história animam ao aparecer. Os títulos de seção e os outros blocos aparecem direto.
+5. **Fundo de pontos mais leve:** move com `transform` numa camada própria, em vez de redesenhar o fundo a cada quadro.
+6. **Pulso do "disponível" mais leve:** um círculo que cresce e some, com `transform` e `opacity`, no lugar da sombra animada.
+7. **Nada surge do zero:** as entradas partem de deslocamentos menores e de `scale(0.96)` a `scale(0.98)`.
