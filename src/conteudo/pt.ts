@@ -1,19 +1,375 @@
 // Textos em português (v0). A versão em inglês entra depois com a mesma forma
-// (specs/design.md, seção 4).
+// (specs/design.md, seção 4). Todo texto aqui segue as regras de conteúdo do
+// CLAUDE.md: nenhum número inventado, nada que o Gustavo não confirmou,
+// nenhuma outra pessoa citada e nenhum nome de empresa nos cases.
+
+export type Bloco =
+  | { tipo: "paragrafo"; texto: string }
+  | { tipo: "lista"; itens: string[] };
+
+export type SecaoCase = { titulo: string; blocos: Bloco[] };
+
+export type Case = {
+  slug: string;
+  titulo: string;
+  resumo: string;
+  secoes: SecaoCase[];
+};
+
+const setupGuiado: Case = {
+  slug: "setup-guiado",
+  titulo: "Setup guiado: menos adivinhação no primeiro dia",
+  resumo:
+    "Como uma ideia minha, nascida de uma métrica de onboarding, virou uma tela em produção.",
+  secoes: [
+    {
+      titulo: "O problema",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Eu trabalhava numa fintech B2B com uma plataforma financeira: contas a pagar, contas a receber, conciliação bancária e relatórios. O cliente novo encontrava muitas telas de configuração e nenhuma indicação do que fazer primeiro. Ele tinha que adivinhar o que configurar para começar a usar o que contratou.",
+        },
+        {
+          tipo: "paragrafo",
+          texto:
+            "Isso aparecia numa métrica de negócio. O Time to First Value (TFV), o tempo até o cliente ter o primeiro valor com a plataforma, estava alto no onboarding.",
+        },
+      ],
+    },
+    {
+      titulo: "De onde veio a ideia",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Antes de ir para produto, eu trabalhava no onboarding e guiava os clientes na mão. Eu sabia onde eles travavam. A ideia foi minha: um setup inicial que leva o cliente pelo que é obrigatório e, depois, direto ao objetivo que ele escolher.",
+        },
+      ],
+    },
+    {
+      titulo: "Discovery",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Conversei com clientes operadores e administradores para entender o caminho de cada perfil. Dentro da empresa, levei a ideia ao time de onboarding e aos C-levels com um protótipo de alta fidelidade.",
+        },
+      ],
+    },
+    {
+      titulo: "Escopo em versões",
+      blocos: [
+        { tipo: "paragrafo", texto: "Dividi a proposta em três versões." },
+        {
+          tipo: "lista",
+          itens: [
+            "v0: o setup completo numa sequência só. Os passos obrigatórios eram cadastro da empresa, usuários, classificações e contas bancárias, com a conta digital aberta ali mesmo, dentro do setup. Centros de custo, projetos e unidades de negócio eram opcionais.",
+            "v1: caminhos por objetivo. Se o cliente quer começar por pagamentos, o setup pede só o necessário e guia até o primeiro pagamento.",
+            "vFinal: IA embarcada para ler documentos e agilizar o processo.",
+          ],
+        },
+        {
+          tipo: "paragrafo",
+          texto: "A v0 foi para produção. Eu prototipei, desenvolvi e entreguei a tela.",
+        },
+      ],
+    },
+    {
+      titulo: "Como eu mediria",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Não deu tempo de medir o resultado depois do lançamento. O plano era este:",
+        },
+        {
+          tipo: "lista",
+          itens: [
+            "comparar o TFV dos clientes novos que entraram antes e depois do setup;",
+            "acompanhar quantos clientes terminam o setup e o tempo total de configuração;",
+            "fazer uma pergunta curta de satisfação no fim do setup;",
+            "conferir se os chamados de suporte durante o onboarding não subiram.",
+          ],
+        },
+      ],
+    },
+    {
+      titulo: "O que eu faria diferente",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Faria o protótipo mais cedo. Com ele pronto antes, a aprovação dos stakeholders viria mais rápido e o desenvolvimento começaria antes.",
+        },
+      ],
+    },
+  ],
+};
+
+const esteSite: Case = {
+  slug: "este-site",
+  titulo: "Este site: construído com IA, a partir de uma spec",
+  resumo:
+    "Por que escrevi requisitos, design e tarefas antes de qualquer linha de código.",
+  secoes: [
+    {
+      titulo: "Por que construir assim",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Eu queria colocar em prática o uso de IA e ter a experiência de aplicar os conceitos que venho estudando. Um template pronto resolveria o site, mas não me ensinaria nada sobre construir com IA.",
+        },
+      ],
+    },
+    {
+      titulo: "Como eu trabalhei",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "Usei spec-driven development, com ferramentas de IA como Claude Code, Codex e Antigravity. Antes de qualquer linha de código, escrevi três documentos com a IA: requisitos (o que o site faz e para quem), design (como ele é construído) e tarefas (a ordem de construção). Cada documento só avançava depois da minha aprovação, e cada requisito tem critérios de aceite em Gherkin, os mesmos que eu usava nos cards do trabalho.",
+        },
+        {
+          tipo: "paragrafo",
+          texto:
+            "Também escrevi os textos antes de criar o repositório. Nenhuma página começa a ser construída sem o conteúdo pronto.",
+        },
+      ],
+    },
+    {
+      titulo: "Decisões",
+      blocos: [
+        {
+          tipo: "lista",
+          itens: [
+            "Nenhum número inventado. Eu não tinha dados para provar resultados dos meus cases. Em vez de estimar, decidi medir o próprio site com o PostHog: visitas que vêm do LinkedIn, downloads do currículo, cases abertos. A medição só começa depois que o visitante aceita os cookies, e o IP fica anônimo.",
+            "Identidade nova para o site e o currículo. Pesquisei combinações de cores e calculei o contraste de cada uma pelo padrão de acessibilidade WCAG antes de escolher. Na pesquisa, descobri que meu currículo atual tinha meu nome em texto branco sobre fundo escuro, que alguns sistemas de triagem (ATS) podem não ler. O currículo novo vai ser refeito com a mesma identidade do site.",
+          ],
+        },
+      ],
+    },
+    {
+      titulo: "O que eu aprendi",
+      blocos: [
+        {
+          tipo: "paragrafo",
+          texto:
+            "A documentação precisa estar muito bem feita para o desenvolvimento dar certo. E ela não fica pronta de primeira: a spec mudou várias vezes no caminho, quando eu revi a regra dos aprendizados, quando decidi não citar a empresa no case e quando acrescentei seções novas depois de estudar outros portfólios. A cada mudança, eu atualizei a spec antes de seguir.",
+        },
+      ],
+    },
+  ],
+};
+
 export const pt = {
   meta: {
     titulo: "Gustavo Idalgo | Product Manager",
-    descricao: "Product Manager de SaaS financeiro B2B. Portfólio em construção.",
+    descricao:
+      "Product Manager de SaaS financeiro B2B, em busca de vaga como PM Júnior ou Pleno.",
+  },
+  pularParaConteudo: "Pular para o conteúdo",
+  acessibilidade: {
+    abrir: "Opções de acessibilidade",
+    titulo: "Acessibilidade",
+    tamanhoFonte: "Tamanho da fonte",
+    fonteNormal: "Normal",
+    fonteGrande: "Grande",
+    fonteMuitoGrande: "Muito grande",
+    espacoLinhas: "Mais espaço entre as linhas",
   },
   tema: {
     mudarParaClaro: "Mudar para o tema claro",
     mudarParaEscuro: "Mudar para o tema escuro",
   },
-  emConstrucao: {
+  selo: "Disponível para novas oportunidades",
+  apresentacao: {
     nome: "Gustavo Idalgo",
-    cargo: "Product Manager de SaaS financeiro B2B",
-    aviso: "Site em construção.",
-    linkedin: "Fale comigo no LinkedIn",
+    cargo: "Product Manager",
+    area: "SaaS financeiro B2B",
+    vaga: "Em busca de vaga como PM Júnior ou Pleno.",
+    resumo:
+      "Comecei no atendimento ao cliente e cheguei a produto. Transformo dor real de cliente e regra de negócio em requisitos claros, roadmap priorizado e entregas acompanhadas até o lançamento.",
+    iniciais: "GI",
+    botoes: {
+      linkedin: "LinkedIn",
+      curriculo: "Currículo",
+      github: "GitHub",
+      novaAba: "(abre em nova aba)",
+    },
+  },
+  cases: {
+    titulo: "Cases",
+    lerCase: "Ler o case",
+    voltar: "Voltar para o início",
+    itens: [setupGuiado, esteSite],
+  },
+  projetos: {
+    titulo: "Projetos",
+    itens: [
+      {
+        nome: "App de academia",
+        descricao: "Um app de academia que estou construindo.",
+        selo: "No ar em janeiro",
+      },
+    ],
+  },
+  habilidades: {
+    titulo: "Habilidades",
+    areas: [
+      {
+        nome: "Discovery e pesquisa",
+        itens: [
+          "Discovery com clientes e times internos",
+          "Protótipos de alta fidelidade para validar ideias",
+        ],
+      },
+      {
+        nome: "Estratégia e priorização",
+        itens: ["Roadmap e backlog", "Escopo em versões (v0, v1 e versão final)"],
+      },
+      {
+        nome: "Requisitos e entrega",
+        itens: [
+          "PRDs, épicos, histórias e Gherkin",
+          "Scrum e Kanban",
+          "Lançamento gradual com feature flags, comparando clientes com e sem a novidade",
+        ],
+      },
+      {
+        nome: "Dados e métricas",
+        itens: [
+          "SQL para levantar dados de uso, com consultas de leitura na base de produção",
+          "Métricas de ativação, como Time to First Value",
+          "Planos de medição",
+          "Dashboards",
+        ],
+      },
+      {
+        nome: "Stakeholders e cliente",
+        itens: [
+          "Apresentação de ideias para C-levels",
+          "Implementação e Customer Success",
+          "Operações financeiras B2B",
+        ],
+      },
+      {
+        nome: "IA aplicada a produto",
+        itens: [
+          "Desenvolvimento assistido por IA",
+          "Spec-driven development",
+          "Skills de IA escritas por mim",
+        ],
+      },
+    ],
+  },
+  ferramentas: {
+    titulo: "Ferramentas",
+    grupos: [
+      { nome: "Gestão", itens: ["Linear", "Jira", "Confluence", "Notion"] },
+      { nome: "Design e protótipo", itens: ["Figma"] },
+      { nome: "Dados", itens: ["PostHog", "Amplitude", "RudderStack", "Looker Studio"] },
+      {
+        nome: "Técnico",
+        itens: ["Postman", "Git e GitHub", "ConfigCat", "Docker", "New Relic"],
+      },
+      { nome: "IA", itens: ["Claude Code", "Codex", "Antigravity"] },
+    ],
+  },
+  fotos: {
+    titulo: "Na frente do cliente",
+    // Fotos entram aqui quando o Gustavo escolher (specs/requisitos.md 5.4d e 5.4e).
+    // Formato: { arquivo: "/fotos/nome.jpg", legenda: "...", descricao: "..." }
+    itens: [] as { arquivo: string; legenda: string; descricao: string }[],
+  },
+  // Foto da apresentação: caminho em /public, ou null para mostrar as iniciais.
+  fotoPerfil: null as string | null,
+  aprendizados: {
+    titulo: "Aprendizados",
+    concluidos: "Concluídos",
+    emAndamento: "Em andamento",
+    listaConcluidos: [
+      "Gestão de produtos: fundamentos para product builders",
+      "Gestão de produtos: Product Discovery",
+      "IA aplicada a Produto: estratégias e soluções digitais",
+      "Prompt Engineering: projetando e automatizando interações com LLMs",
+      "Context Engineering: otimização da janela de contexto de IAs",
+    ],
+    listaEmAndamento: [
+      "Especialização AI Product Builder, Alura (133 horas)",
+      "Evals de IA (estudo por conta própria)",
+    ],
+  },
+  experiencia: {
+    titulo: "Experiência",
+    empresas: [
+      {
+        empresa: "Kamino",
+        descricao: "Fintech B2B",
+        cargos: [
+          {
+            cargo: "Product Manager",
+            periodo: "mar. 2026 a nov. 2026",
+            itens: [
+              "Evolução de um SaaS financeiro B2B: configurações iniciais, pagamentos, recebimentos, solicitações de pagamento e reembolso, NFS-e e relatórios.",
+              "Discovery a partir de feedbacks de clientes, tickets e contexto de uso, priorizando o que mais gerava atrito.",
+              "Requisitos e protótipos com Design e Engenharia, com acompanhamento no refinamento, no QA e no lançamento.",
+              "Setup guiado: prototipei, desenvolvi e entreguei em produção a tela que leva o cliente pelas configurações iniciais.",
+              "Cobranças: conduzi o lançamento da jornada para a base de clientes, com ajustes a partir do feedback.",
+              "Desenvolvimento assistido por IA para corrigir bugs, fazer melhorias e colocar jornadas novas em produção.",
+            ],
+          },
+          {
+            cargo: "Customer Success Manager",
+            periodo: "nov. 2024 a fev. 2026",
+            itens: [
+              "Condução da jornada de clientes de um SaaS financeiro B2B, apoiando adoção e geração de valor.",
+              "Dúvidas recorrentes dos clientes transformadas em informações acionáveis para produto e engenharia.",
+              "Participação na estruturação da área desde as etapas iniciais.",
+              "Destaque do último trimestre de 2025, por trabalho construído junto com o time.",
+            ],
+          },
+        ],
+      },
+      {
+        empresa: "Omie",
+        descricao: "ERP",
+        cargos: [
+          {
+            cargo: "Analista de Customer Success (Implementação)",
+            periodo: "jan. 2022 a nov. 2024",
+            itens: [
+              "Planejamento e execução de implementações de ERP, treinamentos e acompanhamento da adoção pelos clientes.",
+              "Regras de negócio e dificuldades operacionais traduzidas em orientações práticas e oportunidades de melhoria.",
+              "Coleta e organização de feedbacks para produtos e processos internos.",
+              "Dashboards no Looker Studio e acompanhamento de métricas de sucesso da implementação.",
+            ],
+          },
+          {
+            cargo: "Customer Success (Aprendiz e Estagiário)",
+            periodo: "dez. 2019 a dez. 2021",
+            itens: [
+              "Apoio ao onboarding de novos clientes e aos primeiros passos no sistema.",
+              "Criação de fluxos para padronizar as atividades do time e treinamento de novos colaboradores.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  contato: {
+    titulo: "Contato",
+    texto: "Quer conversar sobre uma vaga? Me chama no LinkedIn ou por e-mail.",
+    email: "gustavo.idalgo77@gmail.com",
+    linkedin: "LinkedIn",
+  },
+  rodape: "Site construído com spec-driven development e IA.",
+  cookies: {
+    texto:
+      "Uso cookies do PostHog para saber quantas pessoas visitam o site e de onde vêm. Nada é medido sem o seu ok.",
+    aceitar: "Aceitar",
+    recusar: "Recusar",
   },
 };
 

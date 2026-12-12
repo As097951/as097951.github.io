@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Topo } from "@/componentes/Topo";
 import { obterTextos } from "@/conteudo";
 import "./globals.css";
 
@@ -18,15 +19,20 @@ export const metadata: Metadata = {
 
 // Aplica o tema salvo antes da primeira pintura, para não piscar
 // (node_modules/next/dist/docs/app/guides/preventing-flash-before-hydration.md).
-const scriptTema = `(function(){try{var t=localStorage.getItem("tema");if(t==="claro"||t==="escuro")document.documentElement.setAttribute("data-tema",t)}catch(e){}})()`;
+// O mesmo vale para as escolhas do painel de acessibilidade.
+const scriptPreferencias = `(function(){try{var h=document.documentElement,t=localStorage.getItem("tema"),f=localStorage.getItem("fonte"),e=localStorage.getItem("espaco");if(t==="claro"||t==="escuro")h.setAttribute("data-tema",t);if(f==="grande"||f==="muito-grande")h.setAttribute("data-fonte",f);if(e==="amplo")h.setAttribute("data-espaco",e)}catch(x){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+        <script dangerouslySetInnerHTML={{ __html: scriptPreferencias }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Topo textos={textos} />
+        {children}
+        <footer className="rodape">{textos.rodape}</footer>
+      </body>
     </html>
   );
 }

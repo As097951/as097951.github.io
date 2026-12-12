@@ -21,39 +21,39 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
   Paleta Pinho, fonte Inter, tema claro e escuro com botão de troca, foco visível e estrutura dos textos por idioma.
   Atende: design 4, 5.1, 5.2, 5.3, 5.6. Depende de: T1.
 
-- [ ] **T3. Painel de acessibilidade e animação**
+- [x] **T3. Painel de acessibilidade e animação**
   Fonte maior, mais espaço entre linhas, escolhas salvas, animação mínima e nenhuma animação para quem pediu menos movimento.
   Atende: design 5.4, 5.5. Depende de: T2.
 
-- [ ] **T4. Apresentação**
+- [x] **T4. Apresentação**
   Nome, cargo em letras grandes com foto, vaga buscada, selo "Disponível para novas oportunidades" e os 3 botões (LinkedIn, Currículo, GitHub). Usa o currículo atual com o link do LinkedIn corrigido.
   Atende: requisitos 5.1, 5.4e, design 9 (etapa 1). Depende de: T2. A foto (C5) entra depois, no espaço reservado.
 
-- [ ] **T13. Habilidades em acordeão**
+- [x] **T13. Habilidades em acordeão**
   Áreas de PM que abrem ao clicar, acessíveis pelo teclado e pelo leitor de tela.
   Atende: requisitos 5.4b. Depende de: T2, C4.
 
-- [ ] **T14. Ferramentas e fotos de comunicação**
+- [x] **T14. Ferramentas e fotos de comunicação**
   Seção de ferramentas em etiquetas e bloco de fotos com legendas e descrição para leitor de tela.
   Atende: requisitos 5.4c, 5.4d, 5.4e. Depende de: T2, C4. As fotos (C6) entram depois; até lá, a seção de fotos fica escondida.
 
-- [ ] **T5. Experiência e contato**
+- [x] **T5. Experiência e contato**
   As duas empresas da experiência, sem métricas. Contato com LinkedIn e e-mail direto.
   Atende: requisitos 5.5, 5.6. Depende de: T2.
 
-- [ ] **T6. Projetos**
+- [x] **T6. Projetos**
   Card do app de academia com o selo "No ar em janeiro", sem link para app que não existe, e lista de projetos escrita à mão.
   Atende: requisitos 5.3, design 7. Depende de: T2.
 
-- [ ] **T7. Aprendizados**
+- [x] **T7. Aprendizados**
   Duas listas: cursos concluídos e em andamento.
   Atende: requisitos 5.4. Depende de: T2, C1.
 
-- [ ] **T8. Página do case do setup guiado**
+- [x] **T8. Página do case do setup guiado**
   Página `/cases/setup-guiado` e o card na página inicial.
   Atende: requisitos 5.2, design 3. Depende de: T2, C2.
 
-- [ ] **T9. Página do case deste site**
+- [x] **T9. Página do case deste site**
   Página `/cases/este-site` e o card na página inicial. Conta o processo com spec e IA.
   Atende: requisitos 5.2, design 3. Depende de: T2, C3.
 
