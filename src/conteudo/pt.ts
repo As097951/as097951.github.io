@@ -388,7 +388,7 @@ export const pt = {
         nome: "Gestão e comunicação",
         itens: ["Linear", "Jira", "Confluence", "Notion", "Slack", "HubSpot", "Intercom", "Google Slides"],
       },
-      { nome: "Design e protótipo", itens: ["Figma", "Miro"] },
+      { nome: "Design e protótipo", itens: ["Figma", "Miro", "Lovable"] },
       {
         nome: "Dados",
         itens: ["PostHog", "Amplitude", "RudderStack", "Looker Studio", "Excel", "Google Sheets"],
@@ -400,7 +400,7 @@ export const pt = {
       { nome: "IA", itens: ["Claude Code", "Codex", "Antigravity", "Gemini"] },
       {
         nome: "Desenvolvimento",
-        itens: ["Next.js", "TypeScript", "Expo", "Supabase", "Lovable", "n8n"],
+        itens: ["Next.js", "TypeScript", "Expo", "Supabase", "n8n"],
       },
     ],
   },

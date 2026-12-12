@@ -316,3 +316,5 @@ Então consegue abrir o outro case com um clique
 2. **Faixas de cor de ponta a ponta:** a história num verde suave e o contato num bloco verde cheio.
 3. **Logos das ferramentas com a cor da marca.** Marcas muito escuras usam a cor do texto no tema escuro.
 4. **Tema claro mais quente:** fundo `#FAF8F4` (contraste do texto 15,7; do secundário 6,8; do destaque 6,6).
+
+*Revisão de 2026-12-12 da seção 16: as ferramentas ficam em colunas tipo mosaico, cada cartão com a altura do próprio conteúdo. O Lovable passou para "Design e protótipo".*

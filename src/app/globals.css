@@ -2135,3 +2135,15 @@ a.bento-card:active {
 .faixa-item {
   color: var(--texto);
 }
+
+/* Ferramentas em colunas tipo mosaico: cada cartão tem a altura do próprio
+   conteúdo, sem bloco vazio (revisão de 2026-12-12). */
+.ferramentas {
+  display: block;
+  columns: 3 16rem;
+  column-gap: 16px;
+}
+.grupo-ferramentas {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
