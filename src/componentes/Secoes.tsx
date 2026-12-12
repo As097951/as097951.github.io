@@ -1,19 +1,42 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Textos } from "@/conteudo/pt";
 
-export function Cases({ textos }: { textos: Textos["cases"] }) {
+export function Cases({
+  textos,
+  projetos,
+}: {
+  textos: Textos["cases"];
+  projetos: Textos["projetos"];
+}) {
   return (
-    <section className="secao surgir" aria-labelledby="titulo-cases">
+    <section className="secao" aria-labelledby="titulo-cases">
       <h2 id="titulo-cases">{textos.titulo}</h2>
-      <div className="grade">
-        {textos.itens.map((c) => (
-          <article key={c.slug} className="cartao">
-            <h3>{c.titulo}</h3>
+      <div className="bento">
+        {textos.itens.map((c, i) => (
+          <Link
+            key={c.slug}
+            href={`/cases/${c.slug}/`}
+            className={`bento-card surgir ${i === 0 ? "bento-principal" : ""}`}
+          >
+            {i === 0 && <span className="bento-rotulo">{textos.destaque}</span>}
+            <ViewTransition name={`case-${c.slug}`}>
+              <h3>{c.titulo}</h3>
+            </ViewTransition>
             <p>{c.resumo}</p>
-            <Link href={`/cases/${c.slug}/`} className="link-seta">
+            <span className="link-seta" aria-hidden="true">
               {textos.lerCase}
-              <span className="sr-only">: {c.titulo}</span>
-            </Link>
+            </span>
+          </Link>
+        ))}
+        {projetos.itens.map((p) => (
+          <article key={p.nome} className="bento-card bento-projeto surgir">
+            <span className="bento-rotulo">
+              {textos.rotuloProjeto} · {p.selo}
+            </span>
+            <h3>{p.nome}</h3>
+            <p>{p.descricao}</p>
+            <p className="discreto">{p.tecnologias}</p>
           </article>
         ))}
       </div>
@@ -21,20 +44,24 @@ export function Cases({ textos }: { textos: Textos["cases"] }) {
   );
 }
 
-export function Projetos({ textos }: { textos: Textos["projetos"] }) {
+export function Historia({ textos }: { textos: Textos["historia"] }) {
   return (
-    <section className="secao surgir" aria-labelledby="titulo-projetos">
-      <h2 id="titulo-projetos">{textos.titulo}</h2>
-      <div className="grade">
-        {textos.itens.map((p) => (
-          <article key={p.nome} className="cartao">
-            <span className="etiqueta-status">{p.selo}</span>
-            <h3>{p.nome}</h3>
-            <p>{p.descricao}</p>
-            <p className="discreto">{p.tecnologias}</p>
-          </article>
+    <section className="secao historia" aria-labelledby="titulo-historia">
+      <h2 id="titulo-historia">{textos.titulo}</h2>
+      <ol className="linha-tempo">
+        {textos.etapas.map((e) => (
+          <li key={e.ano + e.papel} className="etapa">
+            <p className="etapa-ano">{e.ano}</p>
+            <div>
+              <h3>
+                {e.papel}
+                {e.onde && <span className="discreto"> · {e.onde}</span>}
+              </h3>
+              <p>{e.texto}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

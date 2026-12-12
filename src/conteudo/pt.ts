@@ -186,11 +186,13 @@ export const pt = {
   selo: "Disponível para novas oportunidades",
   apresentacao: {
     nome: "Gustavo Idalgo",
-    cargo: "Product Manager",
+    saudacao: "Oi, eu sou o Idalgo.",
+    cargoLinha1: "Product",
+    cargoLinha2: "Manager",
     area: "SaaS financeiro B2B",
     vaga: "Em busca de vaga como PM Júnior ou Pleno.",
     resumo:
-      "Comecei no atendimento ao cliente e cheguei a produto. Transformo dor real de cliente e regra de negócio em requisitos claros, roadmap priorizado e entregas acompanhadas até o lançamento.",
+      "Comecei no atendimento ao cliente, virei referência em colocar empresas para rodar e fui para produto consertar os pontos onde elas travavam.",
     iniciais: "GI",
     botoes: {
       linkedin: "LinkedIn",
@@ -199,8 +201,50 @@ export const pt = {
       novaAba: "(abre em nova aba)",
     },
   },
+  historia: {
+    titulo: "Minha história",
+    etapas: [
+      {
+        ano: "2019",
+        onde: "Omie",
+        papel: "Aprendiz de Customer Success",
+        texto:
+          "Entrei como aprendiz sem saber o que era uma empresa, o que era Customer Success, nem o que era trabalho. Fui pegando gosto pelo processo e pelo propósito: ajudar empresas brasileiras a se organizarem com um ERP. Desde cedo eu sabia aonde queria chegar: virar analista de implantação.",
+      },
+      {
+        ano: "2022",
+        onde: "Omie",
+        papel: "Analista de implantação",
+        texto:
+          "Cheguei lá. No primeiro mês, fiquei em 1º lugar entre os especialistas que mais implantaram clientes. Depois passei a atender clientes enterprise e recebi o prêmio Perpetual Learning, entre mais de 600 colaboradores.",
+      },
+      {
+        ano: "2024",
+        onde: "Kamino",
+        papel: "Customer Success Manager",
+        texto:
+          "Assumi a carteira dos maiores clientes novos da empresa. Ganhei o troféu de menor Time to First Value (TFV) de implantação e cheguei a viajar para outro estado para visitar um dos maiores clientes.",
+      },
+      {
+        ano: "2026",
+        onde: "Kamino",
+        papel: "Product Manager",
+        texto:
+          "Eu conhecia cada ponto fraco do sistema e cada lugar onde o cliente travava. Isso me levou para produto, onde ajudei a corrigir jornadas, principalmente a entrada do cliente e a primeira impressão, e a melhorar a retenção. Também participei da reconstrução da plataforma, com IA no centro.",
+      },
+      {
+        ano: "Hoje",
+        onde: "",
+        papel: "Próxima vaga",
+        texto:
+          "Estou procurando minha próxima vaga como PM. Um PM hands-on e proativo, que entende o cliente por dentro e põe a mão na massa: escrevo a spec, testo e construo com IA.",
+      },
+    ],
+  },
   cases: {
-    titulo: "Cases",
+    titulo: "Cases e projetos",
+    destaque: "Case em destaque",
+    rotuloProjeto: "Projeto",
     lerCase: "Ler o case",
     voltar: "Voltar para o início",
     itens: [setupGuiado, esteSite],

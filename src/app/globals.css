@@ -537,3 +537,261 @@ a {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* ================= Redesign v0.1 (requisitos 9, design 11) ================= */
+
+/* 7. Textura e profundidade: grão sutil e brilho em Pinho */
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, color-mix(in srgb, var(--destaque) 18%, transparent), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  background-attachment: fixed;
+}
+
+/* 8. Detalhes de tipografia */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+.etapa-ano,
+.cargo-titulo .discreto {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Seções numeradas: "01 / Cases" */
+.pagina {
+  counter-reset: secao;
+}
+.secao > h2 {
+  counter-increment: secao;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+.secao > h2::before {
+  content: counter(secao, decimal-leading-zero) " / ";
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--destaque);
+  margin-bottom: 0.75rem;
+}
+.secao {
+  padding: 4.5rem 0;
+}
+
+/* 4. Apresentação com título gigante */
+.apresentacao {
+  min-height: calc(100svh - 6rem);
+}
+.apresentacao-nome {
+  font-size: 1.25rem;
+  color: var(--texto);
+}
+.apresentacao-cargo {
+  font-size: clamp(3.5rem, 13vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.apresentacao-cargo .linha {
+  display: block;
+}
+.linha-destaque {
+  color: var(--destaque);
+}
+
+/* Entrada em sequência, só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .entrada {
+    animation: entrada 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--ordem, 0) * 90ms);
+  }
+}
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 3 e 5. Cases em bento, com reação ao mouse e ao teclado */
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 48rem) {
+  .bento {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(13rem, auto);
+  }
+  .bento-principal {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--fundo) 85%, var(--texto) 3%);
+  color: var(--texto);
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.bento-card h3 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.bento-card p {
+  color: var(--texto-secundario);
+}
+.bento-principal {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--texto-sobre-destaque);
+  justify-content: flex-end;
+}
+.bento-principal h3 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+.bento-principal p,
+.bento-principal .link-seta {
+  color: var(--texto-sobre-destaque);
+}
+.bento-rotulo {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.bento-card .link-seta {
+  margin-top: auto;
+  color: var(--destaque);
+  font-weight: 500;
+}
+.bento-card .link-seta::after {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+a.bento-card:hover,
+a.bento-card:focus-visible {
+  border-color: var(--destaque);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--destaque) 70%, transparent);
+}
+a.bento-card:hover .link-seta::after,
+a.bento-card:focus-visible .link-seta::after {
+  transform: translateX(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.bento-card:hover,
+  a.bento-card:focus-visible {
+    transform: translateY(-4px);
+  }
+}
+
+/* 1 e 2. Minha história: título preso na tela e etapas que acendem com a rolagem */
+@media (min-width: 48rem) {
+  .historia {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .historia > h2 {
+    position: sticky;
+    top: 6rem;
+  }
+}
+.linha-tempo {
+  list-style: none;
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--borda);
+  display: grid;
+  gap: 2.5rem;
+}
+.etapa {
+  position: relative;
+}
+.etapa::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 7px);
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--destaque);
+  box-shadow: 0 0 0 4px var(--fundo);
+}
+.etapa-ano {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--destaque);
+  margin-bottom: 0.5rem;
+}
+.etapa h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+.etapa p:not(.etapa-ano) {
+  color: var(--texto-secundario);
+  max-width: 38rem;
+}
+/* Estado final sempre visível; a animação só parte de um estado apagado. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .etapa {
+      animation: acender linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes acender {
+  from {
+    opacity: 0.25;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 6. Transição para o case: desligada para quem pede menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+.bento-principal .bento-rotulo {
+  margin-bottom: auto;
+}
+.bento-principal .link-seta {
+  margin-top: 0;
+}

@@ -3,11 +3,10 @@ import {
   Aprendizados,
   Cases,
   Contato,
-  Experiencia,
   Ferramentas,
   Fotos,
   Habilidades,
-  Projetos,
+  Historia,
 } from "@/componentes/Secoes";
 import { links, obterTextos } from "@/conteudo";
 
@@ -17,13 +16,12 @@ export default function Home() {
   return (
     <main id="conteudo" className="pagina">
       <Apresentacao textos={textos} />
-      <Cases textos={textos.cases} />
+      <Cases textos={textos.cases} projetos={textos.projetos} />
+      <Historia textos={textos.historia} />
       <Habilidades textos={textos.habilidades} />
       <Ferramentas textos={textos.ferramentas} />
       <Fotos textos={textos.fotos} />
-      <Projetos textos={textos.projetos} />
       <Aprendizados textos={textos.aprendizados} />
-      <Experiencia textos={textos.experiencia} />
       <Contato textos={textos.contato} linkedin={links.linkedin} />
     </main>
   );

@@ -182,3 +182,39 @@ Então vê o aviso sobre o nível de inglês do Gustavo
 - [ ] Confirmar a pergunta dos aprendizados (a recomendação foi aplicada na seção 5.4)
 - [ ] Lista dos temas de aprendizado e onde cada um foi aplicado
 - [ ] Texto do case do setup guiado (rodada de perguntas própria)
+
+## 9. Redesign v0.1 (aprovado em 2026-12-11)
+
+Motivo: a v0 ficou "muito seca". Direção escolhida pelo Gustavo: visual ousado (tipografia gigante, blocos de cor, seções numeradas) com a clareza de um site limpo, e texto em forma de história, em primeira pessoa.
+
+### 9.1 Apresentação com voz pessoal
+Abre com "Oi, eu sou o Idalgo", o cargo em letras gigantes e uma frase que resume a trajetória. O selo de disponível e os botões continuam.
+
+### 9.2 Minha história (substitui a lista de experiência)
+Linha do tempo da carreira contada em primeira pessoa: aprendiz, analista de implantação, Customer Success Manager, Produto e o foco de hoje. Os detalhes de cada cargo ficam no currículo. Texto em [conteudo/historia-texto.md](conteudo/historia-texto.md).
+
+```gherkin
+Dado que o visitante rola até a história
+Quando passa por cada etapa
+Então a etapa ganha destaque e a linha do tempo avança
+
+Dado que o visitante pediu menos movimento no aparelho
+Quando chega à história
+Então vê todas as etapas, paradas e legíveis
+```
+
+### 9.3 Cases em destaque
+Os cases ficam numa grade de blocos de tamanhos diferentes (bento). O case principal ocupa o bloco maior, em cor de destaque. Ao passar o mouse ou focar pelo teclado, o card reage e mostra o resumo.
+
+```gherkin
+Dado que o visitante está no celular
+Quando vê os cases
+Então eles aparecem em uma coluna, na mesma ordem da leitura
+
+Dado que o visitante navega pelo teclado
+Quando foca um case
+Então o card mostra o mesmo destaque do mouse
+```
+
+### 9.4 Regra de movimento revisada
+Mais animação do que na v0, concentrada nos cases, na história e na entrada da apresentação. Quem pede menos movimento vê o estado final, parado, e nenhum conteúdo fica invisível.

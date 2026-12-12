@@ -185,3 +185,22 @@ Então nome, contato e experiências são lidos como texto
 - [x] Projeto do PostHog: um único projeto, renomeado para "Gustavo Idalgo" em 2026-12-11. Ele é compartilhado entre o portfólio e outro app do Gustavo.
 - [x] Anonimização de IP ligada em 2026-12-11 (vale para o projeto inteiro, inclusive o app)
 - [ ] Escolher a ferramenta que gera o PDF do currículo (fica para a etapa 2)
+
+## 11. Redesign v0.1 (aprovado em 2026-12-11)
+
+Técnicas escolhidas pelo Gustavo, todas compatíveis com o site estático:
+
+1. **História presa na tela durante a rolagem:** `position: sticky` com animações guiadas pela rolagem (`animation-timeline: view()`).
+2. **Animações guiadas pela rolagem em CSS:** tratadas como enfeite. Sem suporte no navegador, o conteúdo aparece normal.
+3. **Cases em grade bento:** CSS Grid com áreas nomeadas; uma coluna no celular, na ordem de leitura.
+4. **Tipografia em movimento no título:** entrada em sequência só no primeiro carregamento; o título continua sendo texto.
+5. **Cards que reagem ao mouse e ao teclado:** `:hover` e `:focus-visible` com o mesmo efeito.
+6. **Transição entre a página inicial e o case:** View Transitions, conferindo antes o suporte na versão do Next.js; desligada para quem pede menos movimento.
+7. **Textura e profundidade no fundo:** grão sutil em SVG e brilho em Pinho com `radial-gradient`.
+8. **Detalhes de tipografia:** `text-wrap: balance` nos títulos e números alinhados nas datas.
+
+Regras:
+- Com movimento reduzido, todo elemento animado tem o estado final definido (nunca opacidade 0).
+- Toda cor nova passa no WCAG AA nos dois temas.
+- Sem cursor personalizado.
+- Seções numeradas ("01 / Cases").

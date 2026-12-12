@@ -74,6 +74,16 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 - [ ] **C5. [P] Foto**: uma foto do Gustavo para a apresentação.
 - [ ] **C6. [P] Fotos de apresentações**: escolher e conferir as fotos (sem rostos de clientes, logos ou dados) e escrever as legendas.
 
+## Etapa 1.5: redesign v0.1 (aprovado em 2026-12-11)
+
+- [x] **C7. Texto da história**: rascunho em [conteudo/historia-texto.md](conteudo/historia-texto.md), aprovado pelo Gustavo.
+- [x] **T15. Fundo, textura e tipografia**: grão, brilho, seções numeradas e detalhes de tipografia. Atende: design 11 (7, 8).
+- [x] **T16. Apresentação nova**: voz pessoal e título com entrada animada. Atende: requisitos 9.1, design 11 (4). Depende de: C7.
+- [x] **T17. Cases em bento**: grade, card principal em cor e reação ao mouse e ao teclado. Atende: requisitos 9.3, design 11 (3, 5).
+- [x] **T18. Minha história**: linha do tempo presa na tela com animação pela rolagem. Atende: requisitos 9.2, design 11 (1, 2). Depende de: C7.
+- [x] **T19. Transição para o case**: View Transitions. Atende: design 11 (6).
+- [x] **T20. Revisão do redesign**: movimento reduzido, contraste, celular, teclado e leitor de tela.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

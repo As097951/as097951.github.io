@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { obterTextos } from "@/conteudo";
 
 const textos = obterTextos();
@@ -32,7 +33,9 @@ export default async function PaginaCase({ params }: PageProps<"/cases/[slug]">)
         </Link>
       </p>
       <article>
-        <h1>{c.titulo}</h1>
+        <ViewTransition name={`case-${c.slug}`}>
+          <h1>{c.titulo}</h1>
+        </ViewTransition>
         {c.secoes.map((s) => (
           <section key={s.titulo}>
             <h2>{s.titulo}</h2>
