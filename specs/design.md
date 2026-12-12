@@ -204,3 +204,16 @@ Regras:
 - Toda cor nova passa no WCAG AA nos dois temas.
 - Sem cursor personalizado.
 - Seções numeradas ("01 / Cases").
+
+## 12. Polimento com o unslop (aprovado em 2026-12-12)
+
+Revisão guiada pela lista de sinais da skill [unslop](https://github.com/heydamir/unslop), de Damir Sokolovsky (licença CC BY 4.0). No modo polimento: a direção, as cores e o layout aprovados continuam iguais.
+
+1. Sem mancha de cor radial atrás do conteúdo; o fundo fica liso com grão sutil.
+2. Rótulos escritos normalmente, sem maiúsculas espaçadas. O título "PRODUCT MANAGER" continua em maiúsculas, por ser o elemento principal da apresentação.
+3. Arredondamento proporcional ao tamanho, sem pílulas em todo lugar.
+4. No hover, os cards mudam só a borda e o fundo, sem sombra colorida nem salto.
+5. O verde forte fica no case principal, no botão principal e no ponto de "disponível". O resto fica neutro.
+6. Espaçamentos em múltiplos de 4 px.
+
+Mantidos de propósito, mesmo contra a lista do unslop: a saudação "Oi, eu sou o Idalgo" e a história que acende com a rolagem, porque o Gustavo pediu os dois.
