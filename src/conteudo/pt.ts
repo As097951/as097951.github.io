@@ -350,13 +350,20 @@ export const pt = {
     ],
   },
   fotos: {
-    titulo: "Na frente do cliente",
+    titulo: "No palco",
     // Fotos entram aqui quando o Gustavo escolher (specs/requisitos.md 5.4d e 5.4e).
     // Formato: { arquivo: "/fotos/nome.jpg", legenda: "...", descricao: "..." }
-    itens: [] as { arquivo: string; legenda: string; descricao: string }[],
+    itens: [
+      {
+        arquivo: "/fotos/palestra.webp",
+        legenda: "Apresentando um case de implantação para o time, num evento interno",
+        descricao:
+          "Gustavo no palco, com microfone na mão, apresentando para colegas. O telão e as pessoas ao lado dele estão desfocados.",
+      },
+    ] as { arquivo: string; legenda: string; descricao: string }[],
   },
   // Foto da apresentação: caminho em /public, ou null para mostrar as iniciais.
-  fotoPerfil: null as string | null,
+  fotoPerfil: "/fotos/perfil.webp" as string | null,
   aprendizados: {
     titulo: "Aprendizados",
     concluidos: "Concluídos",
