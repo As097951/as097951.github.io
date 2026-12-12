@@ -370,6 +370,7 @@ export const pt = {
       "Uso cookies do PostHog para saber quantas pessoas visitam o site e de onde vêm. Nada é medido sem o seu ok.",
     aceitar: "Aceitar",
     recusar: "Recusar",
+    preferencias: "Preferências de cookies",
   },
 };
 

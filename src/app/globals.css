@@ -499,3 +499,41 @@ a {
   font-size: 0.875rem;
   border-top: 1px solid var(--borda);
 }
+
+/* Aviso de cookies (design 6) */
+.aviso-cookies {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 25;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--fundo);
+}
+.aviso-cookies .botoes {
+  margin-top: 0.75rem;
+}
+.aviso-cookies button {
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+}
+.aviso-cookies .botao-principal {
+  background: var(--destaque);
+}
+.link-botao {
+  margin-top: 0.5rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--destaque);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

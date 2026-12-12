@@ -57,7 +57,7 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
   Página `/cases/este-site` e o card na página inicial. Conta o processo com spec e IA.
   Atende: requisitos 5.2, design 3. Depende de: T2, C3.
 
-- [ ] **T10. Medição e aviso de cookies**
+- [x] **T10. Medição e aviso de cookies**
   PostHog com os eventos da spec, a etiqueta `projeto: "Portfólio"` e a medição só depois do aceite.
   Atende: design 6. Depende de: T4.
 

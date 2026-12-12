@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { BotaoCookies, Medicao } from "@/componentes/Medicao";
 import { Topo } from "@/componentes/Topo";
 import { obterTextos } from "@/conteudo";
 import "./globals.css";
@@ -31,7 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Topo textos={textos} />
         {children}
-        <footer className="rodape">{textos.rodape}</footer>
+        <footer className="rodape">
+          <p>{textos.rodape}</p>
+          <BotaoCookies rotulo={textos.cookies.preferencias} />
+        </footer>
+        <Medicao textos={textos.cookies} />
       </body>
     </html>
   );
