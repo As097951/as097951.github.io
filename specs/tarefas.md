@@ -3,6 +3,13 @@
 Status: **aprovado em 2026-12-11**
 Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados em 2026-12-11
 
+## Onde estamos (atualizado em 2026-12-12)
+
+- **No ar:** v0 completa e redesenhada em https://gustavo-idalgo.github.io/ (tarefas T1 a T10 e T13 a T29).
+- **Falta para fechar a v0:** o post de lançamento no LinkedIn (parte da T11), escrito com o Gustavo e aprovado por ele antes de publicar.
+- **Depois:** currículo novo com a identidade do site (T12), fotos falando em público (C6), resultados do case do site quando houver números no PostHog e a lista "Depois da v0" no fim deste arquivo.
+- **Observação:** a spec pede um PR por tarefa; na prática, as tarefas foram publicadas em commits direto na `main`.
+
 ## Como ler
 
 - Cada tarefa entrega algo que dá para ver funcionando e vira um PR.

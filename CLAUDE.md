@@ -30,7 +30,12 @@ Ainda não há testes automatizados.
 - Next.js (App Router) com TypeScript, em `src/app/`. A versão do Next.js é mais nova que o seu treinamento: siga o `AGENTS.md` e leia os guias em `node_modules/next/dist/docs/` antes de usar uma API.
 - Exportação estática (`output: "export"` em `next.config.ts`). Não existe servidor: nada de Route Handlers, Server Actions, `cookies()`/`headers()` ou outra função que dependa da requisição. `cacheComponents` e `partialPrefetching` ficam desligados porque não funcionam com exportação estática. Imagens usam `unoptimized`.
 - Publicação: `.github/workflows/publicar.yml` gera o site e publica no GitHub Pages a cada push na `main`.
-- Conteúdo separado do código: textos, cases e listas vêm de arquivos de conteúdo, porque o currículo (etapa 2) vai ser gerado a partir dos mesmos arquivos.
+- Conteúdo separado do código: todo texto do site está em `src/conteudo/pt.ts` (cases, história, habilidades, ferramentas, aprendizados, contato). Os componentes só leem esse arquivo.
+- Seções da página inicial, na ordem: apresentação, cases e projetos, minha história, habilidades, ferramentas, fotos (só aparece se houver foto), aprendizados e contato. Cada case tem página própria em `/cases/<slug>/`.
+- Animações: quase todas em CSS (`src/app/globals.css`), com curvas `--ease-out` e `--ease-in-out` e animações guiadas pela rolagem (`animation-timeline: view()`) tratadas como enfeite. Todo elemento animado precisa de estado final visível quando o aparelho pede menos movimento.
+- Componentes no navegador ("use client"): botão de tema, painel de acessibilidade, medição, copiar e-mail e trilha das etapas do case. O resto é gerado no build.
+- Logos das ferramentas, nesta ordem de preferência: Simple Icons (pacote `simple-icons`), pacote "logos" do Iconify (já extraído em `src/componentes/logosColoridos.json`) e, por último, um ícone de traço do Lucide com a cor da marca.
+- O GitHub Pages guarda arquivos no navegador por até 10 minutos. Ao trocar uma imagem, use um nome de arquivo novo.
 - Textos organizados por idioma desde o início. A v0 é só em português, e o inglês entra depois sem refazer a estrutura.
 
 ## Regras de conteúdo (valem para todo texto do site)
@@ -49,8 +54,23 @@ Ainda não há testes automatizados.
 - Fonte Inter, só os pesos 400 e 500. Exceções: a assinatura "Idalgo" usa Caveat (design 14) e os detalhes (datas, números, etiquetas) usam JetBrains Mono (design 19).
 - Tema claro e escuro, painel de acessibilidade (fonte maior e espaço entre linhas) e nenhuma animação quando o aparelho pede menos movimento.
 
+## Imagens e currículo
+
+- `public/fotos/perfil-original.webp`: foto da apresentação.
+- `public/projetos/`: telas do app de academia (o número do CREF está desfocado).
+- `public/logos/`: ícones oficiais das empresas da experiência, usados só na história.
+- `public/curriculo.pdf`: gerado fora do repositório a partir de um HTML do Gustavo. O botão "Currículo (PDF)" só aparece se o arquivo existir. Site e currículo devem dizer as mesmas coisas.
+- Não publicar fotos com rostos de outras pessoas, slides com dados ou nomes de clientes.
+
 ## Medição (PostHog)
 
 - Um único projeto, "Gustavo Idalgo" (região EUA), compartilhado com outro app do Gustavo.
 - Todo evento do site leva `projeto: "Portfólio"`. Toda métrica, insight ou dashboard começa com "Portfólio · ".
 - Nada é enviado antes de o visitante aceitar os cookies.
+- Eventos: `$pageview`, `case_aberto`, `curriculo_baixado` e `link_clicado` (com `destino`). A chave do projeto fica em `src/componentes/Medicao.tsx` e é pública por natureza.
+
+## Como trabalhar com o Gustavo
+
+- Uma fase por vez: perguntar, registrar na spec, construir, conferir no navegador (computador e celular) e só então publicar.
+- Mostrar texto público antes de publicar; ele chama-se Idalgo no site ("Oi, eu sou o Gustavo Idalgo." e a assinatura "Idalgo").
+- Ainda pendente: post de lançamento no LinkedIn (T11), currículo novo com a identidade do site (T12), fotos falando em público (C6) e a parte de resultados do case do site (depois de ter números no PostHog).
