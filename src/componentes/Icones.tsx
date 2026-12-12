@@ -1,5 +1,15 @@
 import {
   siClaude,
+  siExpo,
+  siGooglegemini,
+  siGooglesheets,
+  siGoogleslides,
+  siHubspot,
+  siMiro,
+  siN8n,
+  siNextdotjs,
+  siSupabase,
+  siTypescript,
   siConfluence,
   siDocker,
   siFigma,
@@ -27,6 +37,16 @@ const logos: Record<string, { path: string }> = {
   Docker: siDocker,
   "New Relic": siNewrelic,
   "Claude Code": siClaude,
+  Miro: siMiro,
+  HubSpot: siHubspot,
+  "Google Sheets": siGooglesheets,
+  "Google Slides": siGoogleslides,
+  Gemini: siGooglegemini,
+  "Next.js": siNextdotjs,
+  TypeScript: siTypescript,
+  Expo: siExpo,
+  Supabase: siSupabase,
+  n8n: siN8n,
 };
 
 export function LogoFerramenta({ nome }: { nome: string }) {

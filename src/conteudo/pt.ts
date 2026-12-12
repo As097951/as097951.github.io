@@ -329,14 +329,24 @@ export const pt = {
   ferramentas: {
     titulo: "Ferramentas",
     grupos: [
-      { nome: "Gestão", itens: ["Linear", "Jira", "Confluence", "Notion"] },
-      { nome: "Design e protótipo", itens: ["Figma"] },
-      { nome: "Dados", itens: ["PostHog", "Amplitude", "RudderStack", "Looker Studio"] },
+      {
+        nome: "Gestão e comunicação",
+        itens: ["Linear", "Jira", "Confluence", "Notion", "Slack", "HubSpot", "Google Slides"],
+      },
+      { nome: "Design e protótipo", itens: ["Figma", "Miro"] },
+      {
+        nome: "Dados",
+        itens: ["PostHog", "Amplitude", "RudderStack", "Looker Studio", "Excel", "Google Sheets"],
+      },
       {
         nome: "Técnico",
         itens: ["Postman", "Git e GitHub", "ConfigCat", "Docker", "New Relic"],
       },
-      { nome: "IA", itens: ["Claude Code", "Codex", "Antigravity"] },
+      { nome: "IA", itens: ["Claude Code", "Codex", "Antigravity", "Gemini"] },
+      {
+        nome: "Desenvolvimento",
+        itens: ["Next.js", "TypeScript", "Expo", "Supabase", "Lovable", "n8n"],
+      },
     ],
   },
   fotos: {

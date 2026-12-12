@@ -36,3 +36,10 @@ Comunicação, provada com fotos do Gustavo apresentando (respostas de 2026-12-1
 3. Em reunião com a diretora financeira e a equipe de um cliente.
 
 Pendências das fotos: rostos de outras pessoas, logos e telas com dados de cliente. Legendas sem nome de cliente nem de pessoas.
+
+## Ferramentas adicionadas (confirmadas pelo Gustavo em 2026-12-12)
+- Gestão e comunicação: Slack, HubSpot, Google Slides
+- Design e protótipo: Miro
+- Dados: Excel, Google Sheets
+- IA: Gemini
+- Desenvolvimento (grupo novo): Next.js e TypeScript (este site), Expo e Supabase (app de academia), Lovable e n8n
