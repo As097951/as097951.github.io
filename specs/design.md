@@ -1,0 +1,187 @@
+# Design: Portfólio Gustavo Idalgo (v0)
+
+Status: **aprovado em 2026-12-11**
+Base: [requisitos.md](requisitos.md) (aprovado em 2026-12-11)
+
+## 1. Tecnologia
+
+- **Next.js com TypeScript.** O site é gerado como páginas prontas (exportação estática), sem servidor, sem login e sem banco de dados.
+- **Conteúdo separado do código.** Textos, cases, experiências e aprendizados ficam em arquivos de conteúdo. O site e o currículo leem esses mesmos arquivos (ver seção 9).
+
+## 2. Hospedagem
+
+- **GitHub Pages**, no endereço `gustavo-idalgo.github.io`.
+- Repositório `gustavo-idalgo/gustavo-idalgo.github.io`, que é o nome que o GitHub exige para esse endereço.
+- Toda mudança salva na branch principal é publicada automaticamente por um passo do GitHub Actions.
+- A prévia roda no computador do Gustavo antes de publicar.
+- Sem domínio próprio por enquanto.
+
+```gherkin
+Dado que uma mudança foi salva na branch principal
+Quando a publicação automática termina
+Então o site em gustavo-idalgo.github.io mostra a mudança
+```
+
+## 3. Estrutura de páginas
+
+- `/`: página inicial com todas as seções dos requisitos (apresentação, cases, projetos, aprendizados, experiência e contato).
+- `/cases/setup-guiado`: case do setup guiado.
+- `/cases/este-site`: case da construção do site.
+
+Cada case tem endereço próprio, para o link poder ir direto num post do LinkedIn.
+
+```gherkin
+Dado que alguém recebe o link de um case pelo LinkedIn
+Quando abre o link
+Então cai direto na página do case
+E consegue voltar para a página inicial
+```
+
+## 4. Idioma
+
+- A v0 sai só em português.
+- Os textos ficam organizados por idioma desde o início, para a versão em inglês (v1) entrar sem refazer a estrutura.
+
+## 5. Visual
+
+### 5.1 Paleta Pinho
+
+| Papel | Claro | Escuro |
+|---|---|---|
+| Fundo | `#F7F9F8` | `#0F1715` |
+| Texto | `#14211D` | `#E3ECE8` |
+| Texto secundário | `#4B5B56` | `#9DB0A9` |
+| Destaque (botões e links) | `#2E6256` | `#6FCDB3` |
+| Texto sobre botão | `#FFFFFF` | `#0F1715` |
+
+Contraste calculado (mínimo do WCAG AA: 4,5):
+
+| | Claro | Escuro |
+|---|---|---|
+| Texto | 15,7 | 15,1 |
+| Texto secundário | 6,8 | 8,0 |
+| Destaque | 6,6 | 9,6 |
+| Texto sobre botão | 7,0 | 9,6 |
+
+Uso das cores na regra 60-30-10: fundo neutro na maior parte, texto em segundo plano e destaque só em botões, links e detalhes.
+
+### 5.2 Tipografia
+
+- **Inter**, uma única família, a mesma do currículo.
+- Só dois pesos: regular e médio.
+
+### 5.3 Tema claro e escuro
+
+- Na primeira visita, o site segue a configuração do computador ou do celular de quem visita.
+- Um botão troca o tema, e a escolha fica salva para a próxima visita.
+
+```gherkin
+Dado que o visitante usa o computador no modo escuro
+Quando abre o site pela primeira vez
+Então o site aparece no tema escuro
+
+Dado que o visitante trocou o tema no botão
+Quando volta ao site outro dia
+Então o site abre no tema que ele escolheu
+```
+
+### 5.4 Painel de acessibilidade
+
+Um botão fácil de achar, no topo, abre um painel com:
+- **Fonte maior** (normal, grande e muito grande);
+- **Mais espaço entre as linhas**.
+
+As escolhas ficam salvas para a próxima visita.
+
+```gherkin
+Dado que o visitante abriu o painel de acessibilidade
+Quando escolhe "fonte grande"
+Então todo o texto do site aumenta
+E nada fica cortado ou sobreposto
+
+Dado que o visitante ativou "mais espaço entre linhas"
+Quando lê qualquer seção
+Então as linhas aparecem mais espaçadas
+```
+
+### 5.5 Animação
+
+- Entre média e mínima: os elementos aparecem suavemente ao rolar a página, e nada além disso.
+- Quem configurou o aparelho para reduzir movimento vê o site sem animação nenhuma.
+
+```gherkin
+Dado que o visitante ativou "reduzir movimento" no aparelho
+Quando rola a página
+Então nenhum elemento é animado
+```
+
+### 5.6 Foco visível
+
+Quem navega pelo teclado sempre vê qual elemento está selecionado, nos dois temas (WCAG 2.2, critério 2.4.13).
+
+## 6. Medição (PostHog)
+
+O objetivo é gerar números reais para o case do site, cumprindo a regra R1.
+
+Eventos medidos:
+- visita, com a origem (por exemplo, LinkedIn);
+- clique em "Currículo" (download);
+- clique em LinkedIn, GitHub e e-mail;
+- abertura de cada case.
+
+Separação por projeto: o PostHog tem um projeto só ("Gustavo Idalgo"), dividido entre o portfólio e o app de academia. Por isso:
+- todo evento enviado pelo site leva a propriedade `projeto: "Portfólio"`;
+- toda métrica, insight ou dashboard criado começa com o nome do projeto, como em "Portfólio · Downloads do currículo".
+
+Aviso de cookies: a medição só começa depois que o visitante aceita. Quem recusa navega normalmente, sem ser medido.
+
+```gherkin
+Dado que o visitante abriu o site pela primeira vez
+Quando o aviso de cookies aparece
+Então ele pode aceitar ou recusar com um clique
+
+Dado que o visitante recusou os cookies
+Quando navega pelo site
+Então nenhum evento é enviado ao PostHog
+
+Dado que o visitante aceitou os cookies
+Quando clica em "Currículo"
+Então o download é registrado no PostHog
+```
+
+## 7. Projetos do GitHub
+
+Na v0, a lista de projetos fica escrita nos arquivos de conteúdo, sem buscar nada no GitHub em tempo real. É mais simples e não quebra se o GitHub estiver fora do ar.
+
+## 8. Referências e licenças
+
+- Outros portfólios servem só de inspiração de estrutura e visual. Nenhum código de terceiros é copiado sem licença que permita.
+- Código ou skills de terceiros com licença aberta (como MIT) podem ser adaptados, mantendo o aviso de licença e o crédito no próprio arquivo.
+
+## 9. Currículo
+
+Etapa 1 (junto com o site):
+- O site usa o currículo atual, corrigindo só o link do LinkedIn para `linkedin.com/in/gustavo-idalgo`.
+
+Etapa 2 (logo depois do site):
+- Currículo novo com a paleta Pinho e a fonte Inter, gerado a partir dos mesmos arquivos de conteúdo do site.
+- Fundo branco, com cor só em detalhes. Nenhum texto branco em faixa escura, porque os sistemas que filtram currículo (ATS) podem não ler.
+- O PDF gerado substitui o atual no botão "Currículo".
+
+```gherkin
+Dado que um texto de experiência mudou nos arquivos de conteúdo
+Quando o site e o currículo são gerados de novo
+Então os dois mostram o texto atualizado
+
+Dado que o currículo novo foi gerado
+Quando passa por um leitor de ATS
+Então nome, contato e experiências são lidos como texto
+```
+
+## 10. Pendências
+
+- [ ] Confirmar o nome do repositório (`gustavo-idalgo.github.io`)
+- [x] Conta no PostHog: já existe, região EUA (`us.i.posthog.com`). Já havia um projeto, usado por outro app do Gustavo.
+- [x] Projeto do PostHog: um único projeto, renomeado para "Gustavo Idalgo" em 2026-12-11. Ele é compartilhado entre o portfólio e outro app do Gustavo.
+- [x] Anonimização de IP ligada em 2026-12-11 (vale para o projeto inteiro, inclusive o app)
+- [ ] Escolher a ferramenta que gera o PDF do currículo (fica para a etapa 2)
