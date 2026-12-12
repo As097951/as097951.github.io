@@ -276,3 +276,29 @@ Revisão guiada pelas skills de [emilkowalski/skills](https://github.com/emilkow
 5. **Fundo de pontos mais leve:** move com `transform` numa camada própria, em vez de redesenhar o fundo a cada quadro.
 6. **Pulso do "disponível" mais leve:** um círculo que cresce e some, com `transform` e `opacity`, no lugar da sombra animada.
 7. **Nada surge do zero:** as entradas partem de deslocamentos menores e de `scale(0.96)` a `scale(0.98)`.
+
+## 18. Página do case redesenhada (aprovado em 2026-12-12)
+
+Os textos aprovados dos cases não mudam, só a forma de apresentar.
+
+1. **Topo com resumo em 10 segundos:** título e um quadro de fatos (meu papel, contexto, métrica-alvo e resultado).
+2. **Processo como trilha:** as etapas do case aparecem numa trilha fixa no topo, que marca a etapa em que a pessoa está. Cada etapa aparece ao rolar.
+3. **Ilustração simples, sem print de empresa:** no setup guiado, um "antes e depois" do onboarding; no case do site, o fluxo spec, IA, código e medição.
+4. **Versões em cartões:** v0, v1 e versão final lado a lado, com a v0 marcada como "Em produção".
+5. **Como eu mediria em painel:** cada métrica num cartão, com o selo "Plano, não medido".
+6. **Aprendizado em destaque:** "O que eu faria diferente" como citação grande no final.
+7. **Próximo case:** no fim, um cartão levando ao outro case.
+
+```gherkin
+Dado que um recrutador abre um case
+Quando a página carrega
+Então ele vê o título e o quadro de fatos sem rolar a tela
+
+Dado que o visitante rola a página do case
+Quando passa por uma etapa
+Então a trilha do topo marca essa etapa
+
+Dado que o visitante chega ao fim de um case
+Quando vê o cartão de próximo case
+Então consegue abrir o outro case com um clique
+```

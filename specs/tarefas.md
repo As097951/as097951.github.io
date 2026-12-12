@@ -93,6 +93,8 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 
 - [x] **T25. Acabamento de animação**: as 7 correções da seção 17 do design. Atende: design 17.
 
+- [x] **T26. Página do case redesenhada**: as 7 partes da seção 18 do design. Atende: design 18.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

@@ -1577,3 +1577,332 @@ a.bento-card:active {
   border-radius: 8px;
   font-size: 0.95rem;
 }
+
+/* ================= Página do case redesenhada (design 18) ================= */
+.pagina-case {
+  max-width: 56rem;
+}
+.case-topo h1 {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 1.5rem 0 1rem;
+}
+.case-resumo {
+  font-size: 1.2rem;
+  color: var(--texto-secundario);
+  max-width: 40rem;
+}
+
+/* 1. Quadro de fatos */
+.fatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1px;
+  margin: 2rem 0;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--borda);
+}
+.fatos > div {
+  padding: 16px 20px;
+  background: var(--fundo);
+}
+.fatos dt {
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+  margin-bottom: 4px;
+}
+.fatos dd {
+  font-weight: 500;
+}
+
+/* 3. Ilustração */
+.ilustracao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 2.5rem;
+}
+@media (min-width: 40rem) {
+  .ilustracao {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ilustracao-lado {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+.ilustracao-depois {
+  border-color: var(--destaque);
+}
+.ilustracao-rotulo {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  margin-bottom: 8px;
+}
+.ilustracao svg {
+  width: 100%;
+  height: auto;
+}
+.ilustracao rect {
+  fill: none;
+  stroke: var(--texto-secundario);
+  stroke-width: 2;
+}
+.ilustracao-caminho-perdido {
+  fill: none;
+  stroke: var(--texto-secundario);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+.ilustracao-interrogacao {
+  fill: var(--texto);
+  font-size: 28px;
+  font-weight: 500;
+}
+.ilustracao-caminho {
+  fill: none;
+  stroke: var(--destaque);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ilustracao-depois circle {
+  fill: var(--fundo);
+  stroke: var(--destaque);
+  stroke-width: 3;
+}
+.ilustracao-depois .ilustracao-alvo {
+  fill: var(--destaque);
+}
+.ilustracao-check {
+  fill: none;
+  stroke: var(--texto-sobre-destaque);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ilustracao-fluxo {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.fluxo-passo {
+  display: grid;
+  gap: 4px;
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  position: relative;
+}
+.fluxo-passo:last-child {
+  border-color: var(--destaque);
+}
+.fluxo-numero {
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ilustracao-caminho {
+    stroke-dasharray: 260;
+    animation: desenhar-ilustracao 1.2s var(--ease-in-out) 0.4s both;
+  }
+}
+@keyframes desenhar-ilustracao {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 2. Trilha das etapas */
+.trilha {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 10;
+  margin: 0 -1.25rem 2rem;
+  padding: 8px 1.25rem;
+  background: color-mix(in srgb, var(--fundo) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--borda);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.trilha ol {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+}
+.trilha a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.trilha a[aria-current="step"] {
+  color: var(--texto);
+  background: color-mix(in srgb, var(--destaque) 16%, var(--fundo));
+}
+.trilha-numero {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.trilha a[aria-current="step"] .trilha-numero {
+  color: var(--destaque);
+}
+
+/* Etapas do case */
+.etapa-case {
+  scroll-margin-top: 8rem;
+  padding: 1.5rem 0;
+}
+.etapa-case h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .etapa-case {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}
+
+/* 4. Versões */
+.versoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 16px;
+  margin: 1rem 0;
+}
+.versao {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.versao h3 {
+  font-size: 1.5rem;
+}
+.versao p {
+  margin: 0;
+  color: var(--texto-secundario);
+}
+.versao-atual {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--texto-sobre-destaque);
+}
+.versao-atual p {
+  color: var(--texto-sobre-destaque);
+}
+.versao-selo {
+  justify-self: start;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+}
+
+/* 5. Métricas */
+.selo-plano {
+  font-size: 0.75rem;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px dashed var(--texto-secundario);
+  color: var(--texto-secundario);
+}
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 16px;
+  margin-top: 1rem;
+}
+.metrica {
+  padding: 20px;
+  border: 1px dashed var(--borda);
+  border-radius: 16px;
+  display: grid;
+  gap: 8px;
+}
+.metrica-numero {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--destaque);
+  font-variant-numeric: tabular-nums;
+}
+.metrica p {
+  margin: 0;
+}
+
+/* 6. Aprendizado */
+.citacao {
+  font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding-left: 24px;
+  border-left: 3px solid var(--destaque);
+  margin: 1rem 0;
+}
+
+/* 7. Próximo case */
+.proximo-case {
+  display: grid;
+  gap: 8px;
+  margin-top: 3rem;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--destaque);
+  color: var(--texto-sobre-destaque);
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.proximo-case:active {
+  transform: scale(0.99);
+}
+@media (hover: hover) {
+  .proximo-case:hover {
+    background: color-mix(in srgb, var(--destaque) 90%, var(--texto));
+  }
+}
+.proximo-rotulo {
+  font-size: 0.85rem;
+}
+.proximo-titulo {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.proximo-titulo::after {
+  content: " →";
+}
+.versao p::first-letter,
+.metrica p::first-letter {
+  text-transform: uppercase;
+}
+@media (min-width: 40rem) {
+  .metricas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

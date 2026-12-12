@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import { Fatos, Ilustracao, Secao, idSecao } from "@/componentes/Case";
+import { TrilhaEtapas } from "@/componentes/TrilhaEtapas";
 import { obterTextos } from "@/conteudo";
 
 const textos = obterTextos();
@@ -22,37 +24,39 @@ export async function generateMetadata({
 
 export default async function PaginaCase({ params }: PageProps<"/cases/[slug]">) {
   const { slug } = await params;
-  const c = textos.cases.itens.find((i) => i.slug === slug);
+  const t = textos.cases;
+  const indice = t.itens.findIndex((i) => i.slug === slug);
+  const c = t.itens[indice];
   if (!c) notFound();
+  const proximo = t.itens[(indice + 1) % t.itens.length];
+  const etapas = c.secoes.map((s) => ({ id: idSecao(s.titulo), titulo: s.titulo }));
 
   return (
     <main id="conteudo" className="pagina pagina-case" data-case={c.slug}>
       <p>
         <Link href="/" className="link-voltar">
-          {textos.cases.voltar}
+          {t.voltar}
         </Link>
       </p>
       <ViewTransition name={`case-${c.slug}`}>
-      <article>
-        <h1>{c.titulo}</h1>
-        {c.secoes.map((s) => (
-          <section key={s.titulo}>
-            <h2>{s.titulo}</h2>
-            {s.blocos.map((b, i) =>
-              b.tipo === "paragrafo" ? (
-                <p key={i}>{b.texto}</p>
-              ) : (
-                <ul key={i} className="lista">
-                  {b.itens.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              ),
-            )}
-          </section>
-        ))}
-      </article>
+        <article>
+          <header className="case-topo">
+            <h1>{c.titulo}</h1>
+            <p className="case-resumo">{c.resumo}</p>
+            <Fatos fatos={c.fatos} />
+          </header>
+          <Ilustracao tipo={c.ilustracao} t={t} />
+          <TrilhaEtapas etapas={etapas} rotulo={t.etapasDoCase} />
+          {c.secoes.map((s) => (
+            <Secao key={s.titulo} secao={s} t={t} />
+          ))}
+        </article>
       </ViewTransition>
+      <Link href={`/cases/${proximo.slug}/`} className="proximo-case">
+        <span className="proximo-rotulo">{t.proximoCase}</span>
+        <span className="proximo-titulo">{proximo.titulo}</span>
+        <span className="proximo-resumo">{proximo.resumo}</span>
+      </Link>
     </main>
   );
 }

@@ -7,11 +7,18 @@ export type Bloco =
   | { tipo: "paragrafo"; texto: string }
   | { tipo: "lista"; itens: string[] };
 
-export type SecaoCase = { titulo: string; blocos: Bloco[] };
+export type SecaoCase = {
+  titulo: string;
+  // Forma especial de mostrar a seção na página do case (design 18).
+  tipo?: "versoes" | "metricas" | "aprendizado";
+  blocos: Bloco[];
+};
 
 export type Case = {
   slug: string;
   etapas: string[];
+  fatos: { rotulo: string; valor: string }[];
+  ilustracao: "onboarding" | "fluxo";
   titulo: string;
   resumo: string;
   secoes: SecaoCase[];
@@ -20,6 +27,13 @@ export type Case = {
 const setupGuiado: Case = {
   slug: "setup-guiado",
   etapas: ["Discovery", "Protótipo", "v0 em produção"],
+  fatos: [
+    { rotulo: "Meu papel", valor: "Product Manager" },
+    { rotulo: "Contexto", valor: "Fintech B2B, onboarding" },
+    { rotulo: "Métrica-alvo", valor: "Time to First Value (TFV)" },
+    { rotulo: "Resultado", valor: "v0 em produção" },
+  ],
+  ilustracao: "onboarding",
   titulo: "Setup guiado: menos adivinhação no primeiro dia",
   resumo:
     "Uma ideia minha para reduzir o Time to First Value do onboarding, do discovery à v0 em produção.",
@@ -61,6 +75,7 @@ const setupGuiado: Case = {
     },
     {
       titulo: "Escopo em versões",
+      tipo: "versoes",
       blocos: [
         { tipo: "paragrafo", texto: "Dividi a proposta em três versões." },
         {
@@ -79,6 +94,7 @@ const setupGuiado: Case = {
     },
     {
       titulo: "Como eu mediria",
+      tipo: "metricas",
       blocos: [
         {
           tipo: "paragrafo",
@@ -98,6 +114,7 @@ const setupGuiado: Case = {
     },
     {
       titulo: "O que eu faria diferente",
+      tipo: "aprendizado",
       blocos: [
         {
           tipo: "paragrafo",
@@ -112,6 +129,13 @@ const setupGuiado: Case = {
 const esteSite: Case = {
   slug: "este-site",
   etapas: ["Spec", "IA", "Medição"],
+  fatos: [
+    { rotulo: "Meu papel", valor: "Produto, design e código" },
+    { rotulo: "Contexto", valor: "Portfólio pessoal" },
+    { rotulo: "Métrica-alvo", valor: "Visitas do LinkedIn e downloads do currículo" },
+    { rotulo: "Resultado", valor: "No ar, medindo com PostHog" },
+  ],
+  ilustracao: "fluxo",
   titulo: "Este site: construído com IA, a partir de uma spec",
   resumo:
     "Spec-driven development na prática: requisitos, design e tarefas antes do código, com medição real no PostHog.",
@@ -155,6 +179,7 @@ const esteSite: Case = {
     },
     {
       titulo: "O que eu aprendi",
+      tipo: "aprendizado",
       blocos: [
         {
           tipo: "paragrafo",
@@ -257,6 +282,14 @@ export const pt = {
     rotuloProjeto: "Projeto",
     lerCase: "Ler o case",
     voltar: "Voltar para o início",
+    etapasDoCase: "Etapas do case",
+    emProducao: "Em produção",
+    proximoPasso: "Próximo passo",
+    visao: "Visão",
+    planoNaoMedido: "Plano, não medido",
+    proximoCase: "Próximo case",
+    antes: "Antes",
+    depois: "Depois",
     itens: [setupGuiado, esteSite],
   },
   projetos: {
