@@ -161,9 +161,9 @@ export function Ferramentas({ textos }: { textos: Textos["ferramentas"] }) {
           ))}
         </div>
       </div>
-      <dl className="ferramentas surgir">
+      <dl className="ferramentas">
         {textos.grupos.map((g) => (
-          <div key={g.nome}>
+          <div key={g.nome} className="grupo-ferramentas surgir">
             <dt>{g.nome}</dt>
             <dd>
               <ul className="etiquetas">
@@ -202,34 +202,29 @@ export function Fotos({ textos }: { textos: Textos["fotos"] }) {
 }
 
 export function Aprendizados({ textos }: { textos: Textos["aprendizados"] }) {
-  // No computador, os cursos passam de lado enquanto a pessoa rola (design 15, item 5).
   return (
-    <section className="secao aprendizados-horizontal" aria-labelledby="titulo-aprendizados">
-      <div className="horizontal-fixo">
-        <h2 id="titulo-aprendizados">{textos.titulo}</h2>
-        <div className="horizontal-janela">
-          <div className="horizontal-trilho">
-            <div className="grupo-cursos">
-              <h3>{textos.emAndamento}</h3>
-              <ul>
-                {textos.listaEmAndamento.map((i) => (
-                  <li key={i} className="cartao-curso cartao-andamento">
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="grupo-cursos">
-              <h3>{textos.concluidos}</h3>
-              <ul>
-                {textos.listaConcluidos.map((i) => (
-                  <li key={i} className="cartao-curso">
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+    <section className="secao" aria-labelledby="titulo-aprendizados">
+      <h2 id="titulo-aprendizados">{textos.titulo}</h2>
+      <div className="aprendizados">
+        <div className="grupo-cursos">
+          <h3>{textos.emAndamento}</h3>
+          <ul>
+            {textos.listaEmAndamento.map((i) => (
+              <li key={i} className="cartao-curso cartao-andamento surgir">
+                {i}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="grupo-cursos">
+          <h3>{textos.concluidos}</h3>
+          <ul className="cursos-concluidos">
+            {textos.listaConcluidos.map((i) => (
+              <li key={i} className="cartao-curso surgir">
+                {i}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

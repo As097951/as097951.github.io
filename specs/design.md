@@ -257,5 +257,10 @@ Todas ficam paradas e visíveis para quem pede menos movimento.
 3. **Rabiscos à mão:** uma seta desenhada com "comece por aqui" apontando para o case principal, e um círculo à mão em volta do "Hoje" da história. Só esses dois, para não ficar infantil.
 4. **Movimento de fundo:** um padrão de pontos que se move bem devagar, só na apresentação.
 5. **Rolagem horizontal:** no computador, os cursos dos aprendizados passam de lado enquanto a pessoa rola para baixo. No celular, viram uma lista normal.
+   *Revisado em 2026-12-12: removido. Com poucos cursos, a seção ficava com muito espaço vazio. Os aprendizados viraram uma grade simples, com os cursos em andamento em destaque.*
 
 Ficam para quando as fotos chegarem: mídia mista (fotos com traços por cima) e o "GI" que se transforma na foto.
+
+## 16. Ferramentas em cartões (revisado em 2026-12-12)
+
+As ferramentas ficam em cartões por grupo (gestão, design, dados, técnico e IA), em grade. Ferramenta sem logo no Simple Icons ganha a inicial num quadradinho, para manter o alinhamento.

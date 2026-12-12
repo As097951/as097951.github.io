@@ -31,7 +31,14 @@ const logos: Record<string, { path: string }> = {
 
 export function LogoFerramenta({ nome }: { nome: string }) {
   const logo = logos[nome];
-  if (!logo) return null;
+  // Sem logo no pacote: a inicial num quadradinho, para manter o alinhamento.
+  if (!logo) {
+    return (
+      <span className="logo-inicial" aria-hidden="true">
+        {nome.charAt(0)}
+      </span>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
       <path d={logo.path} fill="currentColor" />

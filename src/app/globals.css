@@ -564,16 +564,14 @@ p {
 .pagina {
   counter-reset: secao;
 }
-.secao > h2,
-.horizontal-fixo > h2 {
+.secao > h2 {
   counter-increment: secao;
   font-size: clamp(2rem, 6vw, 3.5rem);
   line-height: 1;
   letter-spacing: -0.03em;
   margin-bottom: 2rem;
 }
-.secao > h2::before,
-.horizontal-fixo > h2::before {
+.secao > h2::before {
   content: counter(secao, decimal-leading-zero) " / ";
   display: block;
   font-size: 0.8rem;
@@ -959,8 +957,7 @@ a.bento-card:focus-visible:not(.bento-principal) {
 /* 3. Títulos de seção que entram ao aparecer */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .secao > h2,
-.horizontal-fixo > h2 {
+    .secao > h2 {
       animation: surgir linear both;
       animation-timeline: view();
       animation-range: entry 0px entry 160px;
@@ -1421,77 +1418,74 @@ a.bento-card:focus-visible:not(.bento-principal) {
   }
 }
 
-/* 5. Rolagem horizontal dos aprendizados (computador) */
-.horizontal-trilho {
+/* Aprendizados: em andamento em destaque, concluídos em grade (revisão de 2026-12-12) */
+.aprendizados {
   display: grid;
   gap: 2rem;
 }
-.grupo-cursos ul {
-  list-style: none;
-  display: grid;
-  gap: 12px;
+@media (min-width: 48rem) {
+  .aprendizados {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
 }
 .grupo-cursos h3 {
   color: var(--texto-secundario);
   font-size: 1rem;
   margin-bottom: 12px;
 }
+.grupo-cursos ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.cursos-concluidos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
 .cartao-curso {
-  padding: 20px;
+  padding: 16px 20px;
   border: 1px solid var(--borda);
   border-radius: 16px;
   font-weight: 500;
+  line-height: 1.4;
 }
 .cartao-andamento {
   border-color: var(--destaque);
 }
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .aprendizados-horizontal {
-      height: 260vh;
-      view-timeline-name: --aprendizados;
-      padding-bottom: 0;
-    }
-    .horizontal-fixo {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .horizontal-trilho {
-      display: flex;
-      gap: 3rem;
-      width: max-content;
-      animation: trilho linear both;
-      animation-timeline: --aprendizados;
-      animation-range: contain 0% contain 100%;
-    }
-    .grupo-cursos ul {
-      display: flex;
-      gap: 16px;
-    }
-    .cartao-curso {
-      width: 18rem;
-      min-height: 12rem;
-      display: flex;
-      align-items: flex-end;
-      font-size: 1.2rem;
-    }
-  }
-}
-@keyframes trilho {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% + min(64rem, 100vw) - 2.5rem));
-  }
-}
+
 /* Evita rolagem lateral causada pelo fundo de pontos e pela faixa (clip não quebra o sticky). */
 html,
 body {
   overflow-x: clip;
+}
+
+/* Ferramentas em cartões por grupo (revisão de 2026-12-12) */
+.ferramentas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 16px;
+}
+.grupo-ferramentas {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+.grupo-ferramentas dt {
+  font-size: 0.875rem;
+  margin-bottom: 12px;
+}
+.grupo-ferramentas .etiquetas {
+  gap: 8px;
+}
+.logo-inicial {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--texto-secundario);
+  color: var(--fundo);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
 }
