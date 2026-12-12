@@ -6,7 +6,7 @@ Status: **aprovado em 2026-12-11** (no site, ele é chamado de Idalgo)
 
 ## Apresentação
 
-Oi, eu sou o Idalgo.
+Oi, eu sou o Gustavo Idalgo.
 
 PRODUCT MANAGER
 

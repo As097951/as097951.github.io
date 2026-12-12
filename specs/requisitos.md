@@ -188,7 +188,7 @@ Então vê o aviso sobre o nível de inglês do Gustavo
 Motivo: a v0 ficou "muito seca". Direção escolhida pelo Gustavo: visual ousado (tipografia gigante, blocos de cor, seções numeradas) com a clareza de um site limpo, e texto em forma de história, em primeira pessoa.
 
 ### 9.1 Apresentação com voz pessoal
-Abre com "Oi, eu sou o Idalgo", o cargo em letras gigantes e uma frase que resume a trajetória. O selo de disponível e os botões continuam.
+Abre com "Oi, eu sou o Gustavo Idalgo", com a assinatura "Idalgo" logo abaixo, o cargo em letras gigantes e uma frase que resume a trajetória. O selo de disponível e os botões continuam.
 
 ### 9.2 Minha história (substitui a lista de experiência)
 Linha do tempo da carreira contada em primeira pessoa: aprendiz, analista de implantação, Customer Success Manager, Produto e o foco de hoje. Os detalhes de cada cargo ficam no currículo. Texto em [conteudo/historia-texto.md](conteudo/historia-texto.md).

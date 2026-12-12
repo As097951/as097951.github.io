@@ -189,7 +189,7 @@ export const pt = {
   selo: "Disponível para novas oportunidades",
   apresentacao: {
     nome: "Gustavo Idalgo",
-    saudacao: "Oi, eu sou o Idalgo.",
+    saudacao: "Oi, eu sou o Gustavo Idalgo.",
     cargoLinha1: "Product",
     cargoLinha2: "Manager",
     area: "SaaS financeiro B2B",
