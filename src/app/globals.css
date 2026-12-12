@@ -1562,3 +1562,18 @@ a.bento-card:active {
     transform: none;
   }
 }
+
+/* Técnicas das habilidades como etiquetas (revisão de 2026-12-12) */
+.acordeao ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 20px 32px;
+}
+.acordeao li {
+  padding: 6px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}

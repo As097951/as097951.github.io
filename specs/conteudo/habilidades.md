@@ -43,3 +43,8 @@ Pendências das fotos: rostos de outras pessoas, logos e telas com dados de clie
 - Dados: Excel, Google Sheets
 - IA: Gemini
 - Desenvolvimento (grupo novo): Next.js e TypeScript (este site), Expo e Supabase (app de academia), Lovable e n8n
+
+## Técnicas de produto (confirmadas pelo Gustavo em 2026-12-12)
+Ele conhece e já aplicou: entrevistas com usuários, JTBD, mapa de jornada, Double Diamond, protótipo e teste de usabilidade, análise de tickets, RICE, MoSCoW, matriz de impacto e esforço, OKRs, North Star Metric, funil e conversão, coorte e retenção, árvore de métricas, User Story Mapping, Definition of Ready e Done, roadmap Now/Next/Later, business case e ROI, matriz RACI.
+
+Conhece, mas nunca aplicou (ficam fora do site): Shape Up, Kano, Cost of Delay e Opportunity Solution Tree.
