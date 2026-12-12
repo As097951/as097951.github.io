@@ -196,8 +196,9 @@ export const pt = {
     iniciais: "GI",
     botoes: {
       linkedin: "LinkedIn",
-      curriculo: "Currículo",
+      curriculo: "Baixar currículo",
       github: "GitHub",
+      email: "E-mail",
       novaAba: "(abre em nova aba)",
     },
   },
@@ -266,6 +267,7 @@ export const pt = {
     areas: [
       {
         nome: "Discovery e pesquisa",
+        icone: "Search",
         itens: [
           "Discovery com clientes e times internos",
           "Protótipos de alta fidelidade para validar ideias",
@@ -273,10 +275,12 @@ export const pt = {
       },
       {
         nome: "Estratégia e priorização",
+        icone: "Route",
         itens: ["Roadmap e backlog", "Escopo em versões (v0, v1 e versão final)"],
       },
       {
         nome: "Requisitos e entrega",
+        icone: "ListChecks",
         itens: [
           "PRDs, épicos, histórias e Gherkin",
           "Scrum e Kanban",
@@ -285,6 +289,7 @@ export const pt = {
       },
       {
         nome: "Dados e métricas",
+        icone: "ChartColumn",
         itens: [
           "SQL para levantar dados de uso, com consultas de leitura na base de produção",
           "Métricas de ativação, como Time to First Value",
@@ -294,6 +299,7 @@ export const pt = {
       },
       {
         nome: "Stakeholders e cliente",
+        icone: "Users",
         itens: [
           "Apresentação de ideias para C-levels",
           "Implementação e Customer Success",
@@ -302,6 +308,7 @@ export const pt = {
       },
       {
         nome: "IA aplicada a produto",
+        icone: "Terminal",
         itens: [
           "Desenvolvimento assistido por IA",
           "Spec-driven development",
@@ -407,6 +414,7 @@ export const pt = {
   contato: {
     titulo: "Contato",
     texto: "Quer conversar sobre uma vaga? Me chama no LinkedIn ou por e-mail.",
+    faixa: "Ferramentas que uso no dia a dia",
     email: "gustavo.idalgo77@gmail.com",
     linkedin: "LinkedIn",
   },

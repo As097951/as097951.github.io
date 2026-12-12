@@ -1,5 +1,14 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { ChartColumn, ListChecks, Route, Search, Terminal, Users } from "lucide-react";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { links } from "@/conteudo";
+import { Contatos } from "./Contatos";
+import { LogoFerramenta } from "./Icones";
+
+const iconesArea = { Search, Route, ListChecks, ChartColumn, Users, Terminal };
+const temCurriculo = existsSync(path.join(process.cwd(), "public", "curriculo.pdf"));
 import type { Textos } from "@/conteudo/pt";
 
 export function Cases({
@@ -66,6 +75,11 @@ export function Historia({ textos }: { textos: Textos["historia"] }) {
   );
 }
 
+function IconeArea({ nome }: { nome: string }) {
+  const Icone = iconesArea[nome as keyof typeof iconesArea];
+  return Icone ? <Icone size={20} aria-hidden="true" className="icone-area" /> : null;
+}
+
 export function Habilidades({ textos }: { textos: Textos["habilidades"] }) {
   return (
     <section className="secao surgir" aria-labelledby="titulo-habilidades">
@@ -73,7 +87,12 @@ export function Habilidades({ textos }: { textos: Textos["habilidades"] }) {
       <div className="acordeao">
         {textos.areas.map((a) => (
           <details key={a.nome}>
-            <summary>{a.nome}</summary>
+            <summary>
+              <span className="area-nome">
+                <IconeArea nome={a.icone} />
+                {a.nome}
+              </span>
+            </summary>
             <ul>
               {a.itens.map((i) => (
                 <li key={i}>{i}</li>
@@ -87,17 +106,32 @@ export function Habilidades({ textos }: { textos: Textos["habilidades"] }) {
 }
 
 export function Ferramentas({ textos }: { textos: Textos["ferramentas"] }) {
+  const todas = textos.grupos.flatMap((g) => g.itens);
   return (
-    <section className="secao surgir" aria-labelledby="titulo-ferramentas">
+    <section className="secao" aria-labelledby="titulo-ferramentas">
       <h2 id="titulo-ferramentas">{textos.titulo}</h2>
-      <dl className="ferramentas">
+      {/* Faixa decorativa em loop; a lista abaixo é a versão lida pelo leitor de tela. */}
+      <div className="faixa" aria-hidden="true">
+        <div className="faixa-trilho">
+          {[...todas, ...todas].map((f, i) => (
+            <span key={i} className="faixa-item">
+              <LogoFerramenta nome={f} />
+              {f}
+            </span>
+          ))}
+        </div>
+      </div>
+      <dl className="ferramentas surgir">
         {textos.grupos.map((g) => (
           <div key={g.nome}>
             <dt>{g.nome}</dt>
             <dd>
               <ul className="etiquetas">
                 {g.itens.map((i) => (
-                  <li key={i}>{i}</li>
+                  <li key={i}>
+                    <LogoFerramenta nome={i} />
+                    {i}
+                  </li>
                 ))}
               </ul>
             </dd>
@@ -185,34 +219,23 @@ export function Experiencia({ textos }: { textos: Textos["experiencia"] }) {
 
 export function Contato({
   textos,
-  linkedin,
+  rotulos,
 }: {
   textos: Textos["contato"];
-  linkedin: string;
+  rotulos: Textos["apresentacao"]["botoes"];
 }) {
   return (
-    <section className="secao surgir" aria-labelledby="titulo-contato" id="contato">
+    <section className="secao" aria-labelledby="titulo-contato" id="contato">
       <h2 id="titulo-contato">{textos.titulo}</h2>
-      <p>{textos.texto}</p>
-      <div className="botoes">
-        <a
-          className="botao botao-principal"
-          href={`mailto:${textos.email}`}
-          data-evento="link_clicado"
-          data-destino="email"
-        >
-          {textos.email}
-        </a>
-        <a
-          className="botao"
-          href={linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-evento="link_clicado"
-          data-destino="linkedin"
-        >
-          {textos.linkedin}
-        </a>
+      <p className="surgir">{textos.texto}</p>
+      <div className="surgir" style={{ marginTop: "1.5rem" }}>
+        <Contatos
+          linkedin={links.linkedin}
+          github={links.github}
+          email={textos.email}
+          curriculo={temCurriculo}
+          rotulos={rotulos}
+        />
       </div>
     </section>
   );

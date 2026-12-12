@@ -813,3 +813,219 @@ a.bento-card:focus-visible:not(.bento-principal) {
 .bento-principal:focus-visible {
   background: color-mix(in srgb, var(--destaque) 90%, var(--texto));
 }
+
+/* ================= Ícones e animações com propósito (design 13) ================= */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* Ícones de contato */
+.icones-contato {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+.icone-botao {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  transition:
+    border-color 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+.icone-botao:hover,
+.icone-botao:focus-visible {
+  border-color: var(--texto-secundario);
+}
+.icone-principal {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--texto-sobre-destaque);
+}
+.icone-principal:hover,
+.icone-principal:focus-visible {
+  background: color-mix(in srgb, var(--destaque) 90%, var(--texto));
+}
+.icone-botao svg,
+.etiquetas svg,
+.faixa svg,
+.icone-area {
+  flex: none;
+}
+
+/* Ferramentas com logo */
+.etiquetas li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.etiquetas li svg {
+  color: var(--texto-secundario);
+}
+
+/* Habilidades com ícone */
+.area-nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.icone-area {
+  color: var(--texto-secundario);
+}
+
+/* 1. Faixa de ferramentas em loop */
+.faixa {
+  overflow: hidden;
+  margin-bottom: 2rem;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.faixa-trilho {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+}
+.faixa-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+.faixa-item svg {
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faixa-trilho {
+    animation: rolar 40s linear infinite;
+  }
+  .faixa:hover .faixa-trilho {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faixa {
+    display: none;
+  }
+}
+@keyframes rolar {
+  to {
+    transform: translateX(calc(-50% - 16px));
+  }
+}
+
+/* 2. Linha da história que se desenha com a rolagem */
+.linha-tempo {
+  view-timeline-name: --historia;
+}
+.linha-tempo::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--destaque);
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .linha-tempo::after {
+      animation: desenhar linear both;
+      animation-timeline: --historia;
+      animation-range: entry 40% exit 60%;
+    }
+  }
+}
+@keyframes desenhar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* 3. Títulos de seção que entram ao aparecer */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .secao > h2 {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}
+
+/* 4. Case principal que se revela como cortina */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bento-principal.surgir {
+      animation: cortina linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes cortina {
+  from {
+    clip-path: inset(0 0 100% 0 round 20px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+/* 5. Acordeão que abre suave */
+.acordeao details::details-content {
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .acordeao details::details-content {
+    block-size: 0;
+    transition:
+      block-size 0.3s ease-out,
+      content-visibility 0.3s allow-discrete;
+  }
+  .acordeao details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* 6. Ponto de "disponível" pulsando devagar */
+@media (prefers-reduced-motion: no-preference) {
+  .selo-ponto {
+    animation: pulsar 2.4s ease-out infinite;
+  }
+}
+@keyframes pulsar {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, #1f9d55 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* 7. Ícones com um pequeno movimento */
+.icone-botao svg {
+  transition: transform 0.2s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icone-botao:hover svg,
+  .icone-botao:focus-visible svg {
+    transform: translateY(-2px);
+  }
+  .acordeao summary:hover .icone-area {
+    transform: rotate(-8deg);
+    transition: transform 0.2s ease-out;
+  }
+}

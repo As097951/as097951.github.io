@@ -1,0 +1,68 @@
+import {
+  siClaude,
+  siConfluence,
+  siDocker,
+  siFigma,
+  siGit,
+  siGithub,
+  siJira,
+  siLinear,
+  siNewrelic,
+  siNotion,
+  siPosthog,
+  siPostman,
+} from "simple-icons";
+
+// Logos do Simple Icons (CC0). Ferramentas sem logo no pacote ficam só com o nome
+// (specs/design.md, seção 13).
+const logos: Record<string, { path: string }> = {
+  Linear: siLinear,
+  Jira: siJira,
+  Confluence: siConfluence,
+  Notion: siNotion,
+  Figma: siFigma,
+  PostHog: siPosthog,
+  Postman: siPostman,
+  "Git e GitHub": siGit,
+  Docker: siDocker,
+  "New Relic": siNewrelic,
+  "Claude Code": siClaude,
+};
+
+export function LogoFerramenta({ nome }: { nome: string }) {
+  const logo = logos[nome];
+  if (!logo) return null;
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d={logo.path} fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconeGithub() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d={siGithub.path} fill="currentColor" />
+    </svg>
+  );
+}
+
+// O Simple Icons e o Lucide não trazem o logo do LinkedIn; aqui fica um "in" simples.
+export function IconeLinkedin() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <text
+        x="12"
+        y="16.5"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="500"
+        fontFamily="Inter, system-ui, sans-serif"
+        fill="currentColor"
+      >
+        in
+      </text>
+    </svg>
+  );
+}

@@ -8,7 +8,7 @@ import {
   Habilidades,
   Historia,
 } from "@/componentes/Secoes";
-import { links, obterTextos } from "@/conteudo";
+import { obterTextos } from "@/conteudo";
 
 export default function Home() {
   const textos = obterTextos();
@@ -22,7 +22,7 @@ export default function Home() {
       <Ferramentas textos={textos.ferramentas} />
       <Fotos textos={textos.fotos} />
       <Aprendizados textos={textos.aprendizados} />
-      <Contato textos={textos.contato} linkedin={links.linkedin} />
+      <Contato textos={textos.contato} rotulos={textos.apresentacao.botoes} />
     </main>
   );
 }

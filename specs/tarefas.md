@@ -84,6 +84,9 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 - [x] **T19. Transição para o case**: View Transitions. Atende: design 11 (6).
 - [x] **T20. Revisão do redesign**: movimento reduzido, contraste, celular, teclado e leitor de tela.
 
+- [x] **T21. Ícones**: contatos, ferramentas e habilidades. Atende: design 13.
+- [x] **T22. Animações com propósito**: as 7 da seção 13 do design, com movimento reduzido. Atende: design 13.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

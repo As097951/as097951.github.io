@@ -217,3 +217,19 @@ Revisão guiada pela lista de sinais da skill [unslop](https://github.com/heydam
 6. Espaçamentos em múltiplos de 4 px.
 
 Mantidos de propósito, mesmo contra a lista do unslop: a saudação "Oi, eu sou o Idalgo" e a história que acende com a rolagem, porque o Gustavo pediu os dois.
+
+## 13. Ícones e animações com propósito (aprovado em 2026-12-12)
+
+Ícones:
+- Ferramentas com o logo de cada uma, do pacote Simple Icons (licença CC0). Sem logo disponível, a ferramenta fica só com o nome.
+- Contatos (LinkedIn, GitHub, e-mail e currículo) como ícones redondos, com nome para o leitor de tela e dica ao passar o mouse.
+- Um ícone de traço por área de habilidade, do pacote Lucide (licença ISC).
+
+Animações (todas paradas e visíveis para quem pede menos movimento):
+1. Faixa de ferramentas em loop, que para com o mouse em cima.
+2. Linha da história que se desenha com a rolagem.
+3. Títulos de seção que entram ao aparecer na tela.
+4. Case principal que se revela como uma cortina; os outros aparecem em seguida.
+5. Acordeão que abre suave.
+6. Ponto de "disponível" pulsando devagar.
+7. Ícones com um pequeno movimento ao passar o mouse.
