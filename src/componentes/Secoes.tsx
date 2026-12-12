@@ -31,6 +31,7 @@ export function Projetos({ textos }: { textos: Textos["projetos"] }) {
             <span className="etiqueta-status">{p.selo}</span>
             <h3>{p.nome}</h3>
             <p>{p.descricao}</p>
+            <p className="discreto">{p.tecnologias}</p>
           </article>
         ))}
       </div>

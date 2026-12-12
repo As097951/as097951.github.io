@@ -209,8 +209,10 @@ export const pt = {
     titulo: "Projetos",
     itens: [
       {
-        nome: "App de academia",
-        descricao: "Um app de academia que estou construindo.",
+        nome: "Konova FIT",
+        descricao:
+          "App de academia para personal trainers e alunos. O personal monta a ficha de treino e acompanha a evolução de cada aluno. O aluno segue a ficha, registra o treino e vê o próprio progresso.",
+        tecnologias: "Expo, TypeScript e Supabase.",
         selo: "No ar em janeiro",
       },
     ],
