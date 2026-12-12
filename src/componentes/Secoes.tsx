@@ -13,6 +13,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import { CapaCase } from "./Case";
 import { CopiarEmail } from "./CopiarEmail";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -21,6 +22,10 @@ import { Contatos } from "./Contatos";
 import { LogoFerramenta } from "./Icones";
 
 const iconesArea = { Search, Route, ListChecks, ChartColumn, Users, Terminal };
+const logosEmpresa: Record<string, string> = {
+  Omie: "/logos/omie.png",
+  Kamino: "/logos/kamino.png",
+};
 const iconesEtapa = { Backpack, Trophy, Plane, ClipboardList, Compass };
 const temCurriculo = existsSync(path.join(process.cwd(), "public", "curriculo.pdf"));
 import type { Textos } from "@/conteudo/pt";
@@ -50,6 +55,7 @@ export function Cases({
             className={`bento-card surgir ${i === 0 ? "bento-principal" : ""}`}
           >
             {i === 0 && <span className="bento-rotulo">{textos.destaque}</span>}
+            <CapaCase tipo={c.ilustracao} />
             <h3>{c.titulo}</h3>
             <p>{c.resumo}</p>
             <ul className="previa" aria-label="Etapas do case">
@@ -71,6 +77,14 @@ export function Cases({
             <h3>{p.nome}</h3>
             <p>{p.descricao}</p>
             <p className="discreto">{p.tecnologias}</p>
+            <ul className="galeria" aria-label={`Telas do ${p.nome}`}>
+              {p.imagens.map((img) => (
+                <li key={img.arquivo}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.arquivo} alt={img.descricao} loading="lazy" />
+                </li>
+              ))}
+            </ul>
           </article>
         ))}
       </div>
@@ -99,7 +113,16 @@ export function Historia({ textos }: { textos: Textos["historia"] }) {
             <div>
               <h3>
                 {e.papel}
-                {e.onde && <span className="discreto"> · {e.onde}</span>}
+                {e.onde && (
+                  <span className="discreto empresa-nome">
+                    {" · "}
+                    {logosEmpresa[e.onde] && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={logosEmpresa[e.onde]} alt="" width={20} height={20} className="logo-empresa" />
+                    )}
+                    {e.onde}
+                  </span>
+                )}
               </h3>
               <p>{e.texto}</p>
             </div>

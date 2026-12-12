@@ -1906,3 +1906,138 @@ a.bento-card:active {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ================= Mais imagens (design 19) ================= */
+
+/* 2. Fonte mono nos detalhes */
+.secao > h2::before,
+.bento-rotulo,
+.previa li,
+.trilha a,
+.metrica-numero,
+.fluxo-numero,
+.versao-selo,
+.selo-plano,
+.fatos dt,
+.etiquetas li,
+.cargo-titulo .discreto,
+.ilustracao-rotulo,
+.proximo-rotulo,
+.grupo-ferramentas dt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0;
+}
+.etiquetas li {
+  font-size: 0.85rem;
+}
+
+/* 1. Capas ilustradas nos cards dos cases */
+.capa-case {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 8px 0;
+}
+.capa-case circle,
+.capa-case rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  opacity: 0.85;
+}
+.capa-traco {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.capa-case .capa-alvo,
+.capa-case .capa-alvo-rect {
+  fill: currentColor;
+  opacity: 1;
+}
+.capa-check {
+  fill: none;
+  stroke: var(--destaque);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.capa-case text {
+  fill: currentColor;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+}
+.capa-case g:last-child text {
+  fill: var(--fundo);
+}
+.bento-principal .capa-case {
+  color: var(--texto-sobre-destaque);
+  max-width: 420px;
+}
+.bento-principal .capa-check {
+  stroke: var(--destaque);
+}
+.bento-card:not(.bento-principal) .capa-case {
+  color: var(--destaque);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .capa-traco {
+    stroke-dasharray: 220;
+    animation: desenhar-capa 1.2s var(--ease-in-out) both;
+    animation-delay: 0.3s;
+  }
+}
+@keyframes desenhar-capa {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 3. Galeria de telas do Konova FIT */
+.galeria {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+.galeria li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.galeria img {
+  display: block;
+  height: 260px;
+  width: auto;
+  border-radius: 16px;
+  border: 1px solid var(--borda);
+}
+.bento-projeto {
+  grid-column: 1 / -1;
+}
+
+/* 4. Logos das empresas na história */
+.empresa-nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: pre;
+}
+.logo-empresa {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+@media (min-width: 48rem) {
+  .bento-principal {
+    grid-row: span 1;
+  }
+}

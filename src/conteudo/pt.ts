@@ -300,6 +300,11 @@ export const pt = {
         descricao:
           "App de academia para personal trainers e alunos. O personal monta a ficha de treino e acompanha a evolução de cada aluno. O aluno segue a ficha, registra o treino e vê o próprio progresso. Estou construindo de ponta a ponta: produto, design e código.",
         tecnologias: "Expo, TypeScript e Supabase.",
+        imagens: [
+          { arquivo: "/projetos/konova-1.webp", descricao: "Tela de entrada do Konova FIT, com a escolha entre aluno e personal" },
+          { arquivo: "/projetos/konova-2.webp", descricao: "Ficha de treino do aluno, com o treino do dia e o progresso" },
+          { arquivo: "/projetos/konova-3.webp", descricao: "Painel do personal, com o código de convite e os alunos vinculados" },
+        ],
         selo: "No ar em janeiro",
       },
     ],

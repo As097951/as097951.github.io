@@ -161,3 +161,32 @@ export function Secao({ secao, t }: { secao: SecaoCase; t: T }) {
     </section>
   );
 }
+
+// Capa ilustrada para o card do case na página inicial (design 19, item 1).
+export function CapaCase({ tipo }: { tipo: Case["ilustracao"] }) {
+  if (tipo === "onboarding") {
+    return (
+      <svg className="capa-case" viewBox="0 0 220 110" aria-hidden="true">
+        <path className="capa-traco" d="M20 90 L 70 70 L 120 50 L 170 30" />
+        <circle cx="20" cy="90" r="8" />
+        <circle cx="70" cy="70" r="8" />
+        <circle cx="120" cy="50" r="8" />
+        <circle className="capa-alvo" cx="186" cy="24" r="13" />
+        <path className="capa-check" d="M179 24 l5 5 l10 -11" />
+      </svg>
+    );
+  }
+  const passos = ["Spec", "IA", "Código", "Medição"];
+  return (
+    <svg className="capa-case" viewBox="0 0 220 110" aria-hidden="true">
+      {passos.map((p, i) => (
+        <g key={p} transform={`translate(${8 + i * 53} 30)`}>
+          <rect width="46" height="46" rx="10" className={i === 3 ? "capa-alvo-rect" : undefined} />
+          <text x="23" y="28" textAnchor="middle">
+            {p}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}

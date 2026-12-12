@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Inter } from "next/font/google";
+import { Caveat, Inter, JetBrains_Mono } from "next/font/google";
 import { BotaoCookies, Medicao } from "@/componentes/Medicao";
 import { Topo } from "@/componentes/Topo";
 import { obterTextos } from "@/conteudo";
@@ -18,6 +18,13 @@ const caveat = Caveat({
   weight: ["500"],
 });
 
+// Fonte mono só nos detalhes: datas, números e etiquetas (design 19).
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
 const textos = obterTextos();
 
 export const metadata: Metadata = {
@@ -32,7 +39,7 @@ const scriptPreferencias = `(function(){try{var h=document.documentElement,t=loc
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${inter.variable} ${caveat.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptPreferencias }} />
       </head>

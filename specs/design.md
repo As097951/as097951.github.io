@@ -302,3 +302,10 @@ Dado que o visitante chega ao fim de um case
 Quando vê o cartão de próximo case
 Então consegue abrir o outro case com um clique
 ```
+
+## 19. Mais imagens, com referência no site do Yudi (aprovado em 2026-12-12)
+
+1. **Capas ilustradas nos cards dos cases:** cada card da página inicial ganha uma ilustração própria, no estilo das ilustrações da página do case.
+2. **Fonte mono nos detalhes:** datas, números de seção, etiquetas e a trilha do case usam JetBrains Mono. O texto principal continua em Inter (exceção à regra de fonte, como a assinatura).
+3. **Telas do Konova FIT:** o card do app mostra 3 telas num carrossel (entrada, ficha do aluno e painel do personal). As telas são do protótipo do Gustavo.
+4. **Logos da Omie e da Kamino na história:** pequenos, ao lado do nome da empresa. Baixados dos sites oficiais. Os nomes continuam fora dos cases.
