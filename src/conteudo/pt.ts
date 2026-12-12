@@ -331,7 +331,7 @@ export const pt = {
     grupos: [
       {
         nome: "Gestão e comunicação",
-        itens: ["Linear", "Jira", "Confluence", "Notion", "Slack", "HubSpot", "Google Slides"],
+        itens: ["Linear", "Jira", "Confluence", "Notion", "Slack", "HubSpot", "Intercom", "Google Slides"],
       },
       { nome: "Design e protótipo", itens: ["Figma", "Miro"] },
       {

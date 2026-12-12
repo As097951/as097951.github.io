@@ -38,7 +38,7 @@ Comunicação, provada com fotos do Gustavo apresentando (respostas de 2026-12-1
 Pendências das fotos: rostos de outras pessoas, logos e telas com dados de cliente. Legendas sem nome de cliente nem de pessoas.
 
 ## Ferramentas adicionadas (confirmadas pelo Gustavo em 2026-12-12)
-- Gestão e comunicação: Slack, HubSpot, Google Slides
+- Gestão e comunicação: Slack, HubSpot, Intercom, Google Slides
 - Design e protótipo: Miro
 - Dados: Excel, Google Sheets
 - IA: Gemini
