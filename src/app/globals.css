@@ -4,7 +4,8 @@
   /* Curvas de animação (design 17) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --fundo: #f7f9f8;
+  --fundo: #faf8f4;
+  --quente: #b4472f;
   --texto: #14211d;
   --texto-secundario: #4b5b56;
   --destaque: #2e6256;
@@ -15,6 +16,7 @@
 
 :root[data-tema="escuro"] {
   --fundo: #0f1715;
+  --quente: #ff8a65;
   --texto: #e3ece8;
   --texto-secundario: #9db0a9;
   --destaque: #6fcdb3;
@@ -26,6 +28,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
     --fundo: #0f1715;
+    --quente: #ff8a65;
     --texto: #e3ece8;
     --texto-secundario: #9db0a9;
     --destaque: #6fcdb3;
@@ -2040,4 +2043,95 @@ a.bento-card:active {
   .bento-principal {
     grid-row: span 1;
   }
+}
+
+/* ================= Mais cor e vida (design 20) ================= */
+
+/* 1. Segunda cor, quente, só em detalhes com significado */
+.sublinhado path,
+.rabisco-seta path,
+.rabisco-circulo path {
+  stroke: var(--quente);
+}
+.rabisco-seta {
+  color: var(--quente);
+}
+.etapa:last-child .etapa-ano,
+.etapa:last-child .desenho {
+  color: var(--quente);
+}
+.etapa:last-child::before {
+  background: var(--quente);
+}
+.cartao-andamento {
+  border-color: var(--quente);
+}
+.bento-projeto .bento-rotulo {
+  color: var(--quente);
+}
+.selo-plano {
+  border-color: var(--quente);
+  color: var(--quente);
+}
+
+/* 2. Faixas de cor de ponta a ponta */
+.historia,
+.secao#contato {
+  border-top: 0;
+  box-shadow: 0 0 0 100vmax var(--faixa);
+  clip-path: inset(0 -100vmax);
+  background: var(--faixa);
+}
+.historia {
+  --faixa: color-mix(in srgb, var(--destaque) 9%, var(--fundo));
+}
+.historia .etapa::before {
+  box-shadow: 0 0 0 4px var(--faixa);
+}
+.secao#contato {
+  --faixa: var(--destaque);
+  color: var(--texto-sobre-destaque);
+  margin-bottom: 0;
+}
+.secao#contato > h2::before {
+  color: var(--texto-sobre-destaque);
+  opacity: 0.75;
+}
+.secao#contato .icone-botao {
+  border-color: color-mix(in srgb, var(--texto-sobre-destaque) 40%, transparent);
+  color: var(--texto-sobre-destaque);
+}
+.secao#contato .icone-principal {
+  background: var(--texto-sobre-destaque);
+  border-color: var(--texto-sobre-destaque);
+  color: var(--destaque);
+}
+.secao#contato .copiar-email {
+  border-color: color-mix(in srgb, var(--texto-sobre-destaque) 40%, transparent);
+  color: var(--texto-sobre-destaque);
+}
+.secao#contato .copiar-icone,
+.secao#contato .copiar-status,
+.secao#contato .copiar-email[data-copiado="true"] .copiar-icone {
+  color: var(--texto-sobre-destaque);
+}
+.rodape {
+  border-top: 0;
+}
+
+/* 3. Logos das ferramentas com a cor da marca */
+.etiquetas li svg.logo-marca,
+.faixa svg.logo-marca {
+  color: var(--cor-marca);
+}
+:root[data-tema="escuro"] svg.logo-escura {
+  color: var(--texto) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) svg.logo-escura {
+    color: var(--texto) !important;
+  }
+}
+.faixa-item {
+  color: var(--texto);
 }

@@ -1,3 +1,4 @@
+import type React from "react";
 import {
   siClaude,
   siExpo,
@@ -26,7 +27,7 @@ import {
 
 // Logos do Simple Icons (CC0). Ferramentas sem logo no pacote ficam só com o nome
 // (specs/design.md, seção 13).
-const logos: Record<string, { path: string }> = {
+const logos: Record<string, { path: string; hex: string }> = {
   Linear: siLinear,
   Jira: siJira,
   Confluence: siConfluence,
@@ -61,8 +62,19 @@ export function LogoFerramenta({ nome }: { nome: string }) {
       </span>
     );
   }
+  // Cor da marca (design 20). Marcas muito escuras usam a cor do texto no tema escuro.
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(logo.hex.slice(i, i + 2), 16));
+  const escura = 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      aria-hidden="true"
+      focusable="false"
+      className={`logo-marca ${escura ? "logo-escura" : ""}`}
+      style={{ "--cor-marca": `#${logo.hex}` } as React.CSSProperties}
+    >
       <path d={logo.path} fill="currentColor" />
     </svg>
   );

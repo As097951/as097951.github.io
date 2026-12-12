@@ -97,6 +97,8 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 
 - [x] **T27. Mais imagens**: as 4 mudanças da seção 19 do design. Atende: design 19.
 
+- [x] **T28. Mais cor e vida**: as 4 mudanças da seção 20 do design. Atende: design 20.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

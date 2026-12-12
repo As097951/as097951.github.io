@@ -45,7 +45,7 @@ Ainda não há testes automatizados.
 
 ## Visual e acessibilidade
 
-- Paleta Pinho, com os valores e o contraste em `specs/design.md` 5.1. Toda cor nova precisa passar no WCAG AA (4,5 para texto) nos temas claro e escuro.
+- Paleta Pinho, com os valores e o contraste em `specs/design.md` 5.1, mais o coral de detalhe e o fundo claro quente da seção 20. Toda cor nova precisa passar no WCAG AA (4,5 para texto) nos temas claro e escuro.
 - Fonte Inter, só os pesos 400 e 500. Exceções: a assinatura "Idalgo" usa Caveat (design 14) e os detalhes (datas, números, etiquetas) usam JetBrains Mono (design 19).
 - Tema claro e escuro, painel de acessibilidade (fonte maior e espaço entre linhas) e nenhuma animação quando o aparelho pede menos movimento.
 

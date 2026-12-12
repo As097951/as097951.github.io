@@ -309,3 +309,10 @@ Então consegue abrir o outro case com um clique
 2. **Fonte mono nos detalhes:** datas, números de seção, etiquetas e a trilha do case usam JetBrains Mono. O texto principal continua em Inter (exceção à regra de fonte, como a assinatura).
 3. **Telas do Konova FIT:** o card do app mostra 3 telas num carrossel (entrada, ficha do aluno e painel do personal). As telas são do protótipo do Gustavo.
 4. **Logos da Omie e da Kamino na história:** pequenos, ao lado do nome da empresa. Baixados dos sites oficiais. Os nomes continuam fora dos cases.
+
+## 20. Mais cor e vida (aprovado em 2026-12-12)
+
+1. **Segunda cor, quente (coral):** `#B4472F` no claro (contraste 5,1) e `#FF8A65` no escuro (7,9). Usada só em detalhes com significado: o "Hoje" da história, os rabiscos à mão, o sublinhado da apresentação, o curso em andamento, o selo do projeto e o selo "Plano, não medido".
+2. **Faixas de cor de ponta a ponta:** a história num verde suave e o contato num bloco verde cheio.
+3. **Logos das ferramentas com a cor da marca.** Marcas muito escuras usam a cor do texto no tema escuro.
+4. **Tema claro mais quente:** fundo `#FAF8F4` (contraste do texto 15,7; do secundário 6,8; do destaque 6,6).
