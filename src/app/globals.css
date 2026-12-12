@@ -2147,3 +2147,156 @@ a.bento-card:active {
   break-inside: avoid;
   margin-bottom: 16px;
 }
+
+/* ================= Layout novo das seções (referência das telas do Gustavo, design 21) ================= */
+
+/* Botões da apresentação */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.75rem;
+}
+.acoes .botao {
+  gap: 8px;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.95rem;
+}
+.acoes .botao:not(.botao-principal) {
+  background: color-mix(in srgb, var(--fundo) 90%, var(--texto) 4%);
+}
+.acoes-divisor {
+  width: 1px;
+  height: 28px;
+  background: var(--borda);
+  margin: 0 4px;
+}
+.acoes .icone-botao {
+  width: 44px;
+  height: 44px;
+}
+#cases {
+  scroll-margin-top: 5rem;
+}
+
+/* Cabeçalho à esquerda e conteúdo à direita */
+.secao-subtitulo {
+  margin-top: 1rem;
+  color: var(--texto-secundario);
+  max-width: 22rem;
+}
+@media (min-width: 56rem) {
+  .secao-dupla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .secao-dupla .secao-cabecalho {
+    position: sticky;
+    top: 6rem;
+  }
+}
+.secao-cabecalho > h2 {
+  counter-increment: secao;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.secao-cabecalho > h2::before {
+  content: counter(secao, decimal-leading-zero) " / ";
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--texto-secundario);
+  margin-bottom: 0.75rem;
+}
+.historia > h2 {
+  position: static;
+}
+
+/* Habilidades: prévia das técnicas na linha da área */
+.acordeao summary {
+  align-items: center;
+  gap: 16px;
+}
+.area-destaques {
+  margin-left: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--texto-secundario);
+  text-align: right;
+}
+.acordeao summary::after {
+  margin-left: 4px;
+}
+@media (max-width: 40rem) {
+  .area-destaques {
+    display: none;
+  }
+}
+
+/* Aprendizados no estilo novo */
+.aprendizados {
+  grid-template-columns: 1fr !important;
+}
+.rotulo-grupo {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-secundario);
+}
+.cartao-curso {
+  font-weight: 400;
+}
+.cartao-andamento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-color: var(--quente);
+  background: color-mix(in srgb, var(--quente) 8%, var(--fundo));
+}
+.ponto-andamento {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--quente);
+}
+.cartao-concluido {
+  background: color-mix(in srgb, var(--fundo) 92%, var(--texto) 4%);
+}
+.cursos-concluidos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+/* Ferramentas: grade de 3 colunas com rótulos em mono maiúsculo */
+.ferramentas {
+  display: grid;
+  columns: auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 16px;
+}
+.grupo-ferramentas {
+  margin-bottom: 0;
+  background: color-mix(in srgb, var(--fundo) 94%, var(--texto) 3%);
+}
+.grupo-ferramentas dt {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+.etiquetas li {
+  background: var(--fundo);
+}
+.logo-colorido,
+.logo-traco {
+  flex: none;
+}

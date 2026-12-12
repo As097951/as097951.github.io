@@ -1,4 +1,6 @@
 import type React from "react";
+import { CodeXml, Sheet, ToggleRight } from "lucide-react";
+import coloridos from "./logosColoridos.json";
 import {
   siClaude,
   siExpo,
@@ -52,7 +54,47 @@ const logos: Record<string, { path: string; hex: string }> = {
   n8n: siN8n,
 };
 
+// Logos coloridos do pacote "logos" do Iconify (CC0), para marcas que o Simple Icons não tem.
+const logosColoridos: Record<string, keyof typeof coloridos> = {
+  Slack: "slack-icon",
+  Amplitude: "amplitude-icon",
+  RudderStack: "rudderstack-icon",
+  "Looker Studio": "google-data-studio",
+  Antigravity: "antigravity",
+  Lovable: "lovable-icon",
+  Intercom: "intercom-icon",
+  n8n: "n8n-icon",
+  Gemini: "google-gemini-icon",
+};
+
+// Sem logo em nenhum pacote: ícone de traço com a cor da marca.
+const iconesTraco: Record<string, { Icone: typeof Sheet; cor: string }> = {
+  Excel: { Icone: Sheet, cor: "#217346" },
+  ConfigCat: { Icone: ToggleRight, cor: "#e3584b" },
+  Codex: { Icone: CodeXml, cor: "#10a37f" },
+};
+
 export function LogoFerramenta({ nome }: { nome: string }) {
+  const colorido = logosColoridos[nome];
+  if (colorido) {
+    const l = coloridos[colorido];
+    return (
+      <svg
+        viewBox={`0 0 ${l.w} ${l.h}`}
+        width="16"
+        height="16"
+        aria-hidden="true"
+        focusable="false"
+        className="logo-colorido"
+        dangerouslySetInnerHTML={{ __html: l.body }}
+      />
+    );
+  }
+  const traco = iconesTraco[nome];
+  if (traco) {
+    const { Icone, cor } = traco;
+    return <Icone size={16} aria-hidden="true" color={cor} className="logo-traco" />;
+  }
   const logo = logos[nome];
   // Sem logo no pacote: a inicial num quadradinho, para manter o alinhamento.
   if (!logo) {

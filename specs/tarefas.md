@@ -99,6 +99,8 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 
 - [x] **T28. Mais cor e vida**: as 4 mudanças da seção 20 do design. Atende: design 20.
 
+- [x] **T29. Layout das seções a partir das telas do Gustavo**: seção 21 do design. Atende: design 21.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

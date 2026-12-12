@@ -13,7 +13,7 @@ Formato decidido pelo Gustavo: sem aprofundar nos cursos. A seção mostra o que
 
 ## Em andamento
 - Especialização AI Product Builder, Alura (133 horas)
-- Evals de IA (estudo por conta própria)
+- Evals de IA
 
 ## Fora da v0
 Kotlin com Spring Boot e Java entram quando os apps estiverem no ar.

@@ -225,6 +225,8 @@ export const pt = {
     botoes: {
       linkedin: "LinkedIn",
       curriculo: "Baixar currículo",
+      curriculoPdf: "Currículo (PDF)",
+      verCases: "Ver cases",
       github: "GitHub",
       email: "E-mail",
       novaAba: "(abre em nova aba)",
@@ -232,6 +234,8 @@ export const pt = {
   },
   historia: {
     titulo: "Minha história",
+    subtitulo:
+      "De aprendiz de Customer Success a Product Manager: anos resolvendo onde o cliente trava.",
     etapas: [
       {
         ano: "2019",
@@ -311,9 +315,11 @@ export const pt = {
   },
   habilidades: {
     titulo: "Habilidades",
+    subtitulo: "Frameworks, rituais e competências práticas, do discovery à entrega.",
     areas: [
       {
         nome: "Discovery e pesquisa",
+        destaques: "JTBD · Protótipos · Entrevistas",
         icone: "Search",
         itens: [
           "Entrevistas com usuários e times internos",
@@ -326,6 +332,7 @@ export const pt = {
       },
       {
         nome: "Estratégia e priorização",
+        destaques: "RICE · OKRs · MVP",
         icone: "Route",
         itens: [
           "RICE",
@@ -338,6 +345,7 @@ export const pt = {
       },
       {
         nome: "Requisitos e entrega",
+        destaques: "PRDs · Gherkin · Feature flags",
         icone: "ListChecks",
         itens: [
           "PRDs, épicos, histórias e Gherkin",
@@ -349,6 +357,7 @@ export const pt = {
       },
       {
         nome: "Dados e métricas",
+        destaques: "SQL · Coorte · TFV",
         icone: "ChartColumn",
         itens: [
           "SQL para levantar dados de uso, com consultas de leitura na base de produção",
@@ -361,6 +370,7 @@ export const pt = {
       },
       {
         nome: "Stakeholders e negócio",
+        destaques: "C-level · ROI · Fintech B2B",
         icone: "Users",
         itens: [
           "Apresentação de ideias para C-levels",
@@ -372,6 +382,7 @@ export const pt = {
       },
       {
         nome: "IA aplicada a produto",
+        destaques: "Spec-driven · Skills de IA",
         icone: "Terminal",
         itens: [
           "Desenvolvimento assistido por IA",
@@ -390,16 +401,16 @@ export const pt = {
       },
       { nome: "Design e protótipo", itens: ["Figma", "Miro", "Lovable"] },
       {
-        nome: "Dados",
+        nome: "Dados e analytics",
         itens: ["PostHog", "Amplitude", "RudderStack", "Looker Studio", "Excel", "Google Sheets"],
       },
       {
-        nome: "Técnico",
+        nome: "Técnico e observabilidade",
         itens: ["Postman", "Git e GitHub", "ConfigCat", "Docker", "New Relic"],
       },
-      { nome: "IA", itens: ["Claude Code", "Codex", "Antigravity", "Gemini"] },
+      { nome: "Inteligência artificial", itens: ["Claude Code", "Codex", "Antigravity", "Gemini"] },
       {
-        nome: "Desenvolvimento",
+        nome: "Desenvolvimento e automação",
         itens: ["Next.js", "TypeScript", "Expo", "Supabase", "n8n"],
       },
     ],
@@ -414,6 +425,7 @@ export const pt = {
   fotoPerfil: "/fotos/perfil-original.webp" as string | null,
   aprendizados: {
     titulo: "Aprendizados",
+    subtitulo: "Formação contínua em Product Discovery, Engenharia de Contexto e Evals de IA.",
     concluidos: "Concluídos",
     emAndamento: "Em andamento",
     listaConcluidos: [
@@ -425,7 +437,7 @@ export const pt = {
     ],
     listaEmAndamento: [
       "Especialização AI Product Builder, Alura (133 horas)",
-      "Evals de IA (estudo por conta própria)",
+      "Evals de IA",
     ],
   },
   experiencia: {

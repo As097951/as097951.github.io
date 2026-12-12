@@ -38,7 +38,7 @@ export function Cases({
   projetos: Textos["projetos"];
 }) {
   return (
-    <section className="secao" aria-labelledby="titulo-cases">
+    <section className="secao" aria-labelledby="titulo-cases" id="cases">
       <h2 id="titulo-cases">{textos.titulo}</h2>
       <div className="rabisco-seta" aria-hidden="true">
         <span>{textos.comecePorAqui}</span>
@@ -94,8 +94,11 @@ export function Cases({
 
 export function Historia({ textos }: { textos: Textos["historia"] }) {
   return (
-    <section className="secao historia" aria-labelledby="titulo-historia">
-      <h2 id="titulo-historia">{textos.titulo}</h2>
+    <section className="secao historia secao-dupla" aria-labelledby="titulo-historia">
+      <div className="secao-cabecalho">
+        <h2 id="titulo-historia">{textos.titulo}</h2>
+        <p className="secao-subtitulo">{textos.subtitulo}</p>
+      </div>
       <ol className="linha-tempo">
         {textos.etapas.map((e) => (
           <li key={e.ano + e.papel} className="etapa">
@@ -145,8 +148,11 @@ function IconeEtapa({ nome }: { nome: string }) {
 
 export function Habilidades({ textos }: { textos: Textos["habilidades"] }) {
   return (
-    <section className="secao surgir" aria-labelledby="titulo-habilidades">
-      <h2 id="titulo-habilidades">{textos.titulo}</h2>
+    <section className="secao secao-dupla" aria-labelledby="titulo-habilidades">
+      <div className="secao-cabecalho">
+        <h2 id="titulo-habilidades">{textos.titulo}</h2>
+        <p className="secao-subtitulo">{textos.subtitulo}</p>
+      </div>
       <div className="acordeao">
         {textos.areas.map((a) => (
           <details key={a.nome}>
@@ -154,6 +160,9 @@ export function Habilidades({ textos }: { textos: Textos["habilidades"] }) {
               <span className="area-nome">
                 <IconeArea nome={a.icone} />
                 {a.nome}
+              </span>
+              <span className="area-destaques" aria-hidden="true">
+                {a.destaques}
               </span>
             </summary>
             <ul>
@@ -226,24 +235,28 @@ export function Fotos({ textos }: { textos: Textos["fotos"] }) {
 
 export function Aprendizados({ textos }: { textos: Textos["aprendizados"] }) {
   return (
-    <section className="secao" aria-labelledby="titulo-aprendizados">
-      <h2 id="titulo-aprendizados">{textos.titulo}</h2>
+    <section className="secao secao-dupla" aria-labelledby="titulo-aprendizados">
+      <div className="secao-cabecalho">
+        <h2 id="titulo-aprendizados">{textos.titulo}</h2>
+        <p className="secao-subtitulo">{textos.subtitulo}</p>
+      </div>
       <div className="aprendizados">
         <div className="grupo-cursos">
-          <h3>{textos.emAndamento}</h3>
+          <h3 className="rotulo-grupo">{textos.emAndamento}</h3>
           <ul>
             {textos.listaEmAndamento.map((i) => (
-              <li key={i} className="cartao-curso cartao-andamento surgir">
+              <li key={i} className="cartao-curso cartao-andamento">
+                <span className="ponto-andamento" aria-hidden="true" />
                 {i}
               </li>
             ))}
           </ul>
         </div>
         <div className="grupo-cursos">
-          <h3>{textos.concluidos}</h3>
+          <h3 className="rotulo-grupo">{textos.concluidos}</h3>
           <ul className="cursos-concluidos">
             {textos.listaConcluidos.map((i) => (
-              <li key={i} className="cartao-curso surgir">
+              <li key={i} className="cartao-curso cartao-concluido">
                 {i}
               </li>
             ))}

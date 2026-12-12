@@ -43,3 +43,4 @@ next-env.d.ts
 # anotações internas, fora do repositório público
 specs/conteudo/case-setup-guiado.md
 specs/conteudo/historia-notas.md
+revisao-design/

@@ -17,6 +17,7 @@
     "simple-icons": "^16.40.0"
   },
   "devDependencies": {
+    "@iconify-json/logos": "^1.2.21",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

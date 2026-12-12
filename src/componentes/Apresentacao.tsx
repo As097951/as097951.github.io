@@ -2,7 +2,8 @@ import type React from "react";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { links } from "@/conteudo";
-import { Contatos } from "./Contatos";
+import { ArrowDown, FileDown } from "lucide-react";
+import { IconeGithub, IconeLinkedin } from "./Icones";
 import type { Textos } from "@/conteudo/pt";
 
 // O botão "Currículo" só aparece quando public/curriculo.pdf existe.
@@ -41,12 +42,48 @@ export function Apresentacao({ textos }: { textos: Textos }) {
         <p className="apresentacao-vaga entrada" style={{ "--ordem": 3 } as React.CSSProperties}>{t.vaga}</p>
         <p className="apresentacao-resumo entrada" style={{ "--ordem": 4 } as React.CSSProperties}>{t.resumo}</p>
         <div className="entrada" style={{ "--ordem": 5 } as React.CSSProperties}>
-          <Contatos
-            linkedin={links.linkedin}
-            github={links.github}
-            curriculo={temCurriculo}
-            rotulos={t.botoes}
-          />
+          <div className="acoes">
+            <a href="#cases" className="botao botao-principal">
+              {t.botoes.verCases}
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
+            {temCurriculo && (
+              <a
+                className="botao"
+                href="/curriculo.pdf"
+                download="Curriculo - Gustavo Idalgo.pdf"
+                data-evento="curriculo_baixado"
+              >
+                <FileDown size={16} aria-hidden="true" />
+                {t.botoes.curriculoPdf}
+              </a>
+            )}
+            <span className="acoes-divisor" aria-hidden="true" />
+            <a
+              className="icone-botao"
+              href={links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.botoes.linkedin} ${t.botoes.novaAba}`}
+              title={t.botoes.linkedin}
+              data-evento="link_clicado"
+              data-destino="linkedin"
+            >
+              <IconeLinkedin />
+            </a>
+            <a
+              className="icone-botao"
+              href={links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.botoes.github} ${t.botoes.novaAba}`}
+              title={t.botoes.github}
+              data-evento="link_clicado"
+              data-destino="github"
+            >
+              <IconeGithub />
+            </a>
+          </div>
         </div>
       </div>
       <div className="apresentacao-foto">
