@@ -55,7 +55,11 @@ export function Apresentacao({ textos }: { textos: Textos }) {
           <img src={foto} alt={t.nome} width={320} height={400} />
         ) : (
           <div className="foto-reservada" aria-hidden="true">
-            {t.iniciais}
+            <svg className="monograma" viewBox="0 0 120 80">
+              <text x="60" y="60" textAnchor="middle">
+                {t.iniciais}
+              </text>
+            </svg>
           </div>
         )}
       </div>

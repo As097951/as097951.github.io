@@ -247,3 +247,15 @@ Referência: lista de exemplos de animação da SVGator. Todas ficam paradas e v
 7. **Apresentação animada:** junta os itens 2 e 3.
 8. **Prévia no hover:** os cards dos cases mostram as etapas do case ao passar o mouse ou focar pelo teclado. Em telas de toque, a prévia fica sempre visível.
 9. **Card que vira página:** ao abrir um case, o card cresce até virar a página do case.
+
+## 15. Animações de fit médio (aprovado em 2026-12-12)
+
+Todas ficam paradas e visíveis para quem pede menos movimento.
+
+1. **Logo animado:** o monograma "GI", no lugar da foto, se desenha em traço e depois se preenche.
+2. **Falso 3D:** o case principal inclina de leve em perspectiva quando o mouse passa.
+3. **Rabiscos à mão:** uma seta desenhada com "comece por aqui" apontando para o case principal, e um círculo à mão em volta do "Hoje" da história. Só esses dois, para não ficar infantil.
+4. **Movimento de fundo:** um padrão de pontos que se move bem devagar, só na apresentação.
+5. **Rolagem horizontal:** no computador, os cursos dos aprendizados passam de lado enquanto a pessoa rola para baixo. No celular, viram uma lista normal.
+
+Ficam para quando as fotos chegarem: mídia mista (fotos com traços por cima) e o "GI" que se transforma na foto.

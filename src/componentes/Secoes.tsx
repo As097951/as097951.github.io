@@ -35,6 +35,13 @@ export function Cases({
   return (
     <section className="secao" aria-labelledby="titulo-cases">
       <h2 id="titulo-cases">{textos.titulo}</h2>
+      <div className="rabisco-seta" aria-hidden="true">
+        <span>{textos.comecePorAqui}</span>
+        <svg viewBox="0 0 120 60">
+          <path d="M8 10 C 40 6, 80 14, 96 44" pathLength={1} />
+          <path d="M84 40 L 97 46 L 100 32" pathLength={1} />
+        </svg>
+      </div>
       <div className="bento">
         {textos.itens.map((c, i) => (
           <ViewTransition key={c.slug} name={`case-${c.slug}`}>
@@ -80,7 +87,14 @@ export function Historia({ textos }: { textos: Textos["historia"] }) {
           <li key={e.ano + e.papel} className="etapa">
             <p className="etapa-ano">
               <IconeEtapa nome={e.icone} />
-              {e.ano}
+              <span className="ano-texto">
+                {e.ano}
+                {e.ano === "Hoje" && (
+                  <svg className="rabisco-circulo" viewBox="0 0 200 90" aria-hidden="true">
+                    <path d="M30 18 C 90 2, 190 12, 188 46 C 186 82, 40 90, 14 58 C -4 36, 40 12, 120 10" pathLength={1} />
+                  </svg>
+                )}
+              </span>
             </p>
             <div>
               <h3>
@@ -188,25 +202,34 @@ export function Fotos({ textos }: { textos: Textos["fotos"] }) {
 }
 
 export function Aprendizados({ textos }: { textos: Textos["aprendizados"] }) {
+  // No computador, os cursos passam de lado enquanto a pessoa rola (design 15, item 5).
   return (
-    <section className="secao surgir" aria-labelledby="titulo-aprendizados">
-      <h2 id="titulo-aprendizados">{textos.titulo}</h2>
-      <div className="grade">
-        <div>
-          <h3>{textos.concluidos}</h3>
-          <ul className="lista">
-            {textos.listaConcluidos.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3>{textos.emAndamento}</h3>
-          <ul className="lista">
-            {textos.listaEmAndamento.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
+    <section className="secao aprendizados-horizontal" aria-labelledby="titulo-aprendizados">
+      <div className="horizontal-fixo">
+        <h2 id="titulo-aprendizados">{textos.titulo}</h2>
+        <div className="horizontal-janela">
+          <div className="horizontal-trilho">
+            <div className="grupo-cursos">
+              <h3>{textos.emAndamento}</h3>
+              <ul>
+                {textos.listaEmAndamento.map((i) => (
+                  <li key={i} className="cartao-curso cartao-andamento">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grupo-cursos">
+              <h3>{textos.concluidos}</h3>
+              <ul>
+                {textos.listaConcluidos.map((i) => (
+                  <li key={i} className="cartao-curso">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

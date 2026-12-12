@@ -89,6 +89,8 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 
 - [x] **T23. Animações de fit alto**: as 9 da seção 14 do design. Atende: design 14.
 
+- [x] **T24. Animações de fit médio**: as 5 da seção 15 do design. Atende: design 15.
+
 ## Etapa 2: currículo novo
 
 - [ ] **T12. Currículo gerado a partir do conteúdo do site**

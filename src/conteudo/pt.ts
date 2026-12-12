@@ -253,6 +253,7 @@ export const pt = {
   cases: {
     titulo: "Cases e projetos",
     destaque: "Case em destaque",
+    comecePorAqui: "comece por aqui",
     rotuloProjeto: "Projeto",
     lerCase: "Ler o case",
     voltar: "Voltar para o início",
