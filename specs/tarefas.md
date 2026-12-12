@@ -13,7 +13,7 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 
 ## Etapa 1: site v0
 
-- [ ] **T1. Preparar o terreno**
+- [x] **T1. Preparar o terreno**
   Repositório `gustavo-idalgo/gustavo-idalgo.github.io`, projeto Next.js com TypeScript, CLAUDE.md com as regras do projeto (via `init`), publicação automática no GitHub Pages e uma página "em construção" no ar.
   Atende: design 1, 2. Depende de: nada.
 
