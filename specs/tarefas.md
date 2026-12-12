@@ -72,7 +72,7 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
 - [x] **C3. [P] Texto do case deste site**: aprovado ([conteudo/case-este-site-texto.md](conteudo/case-este-site-texto.md)). A parte de resultados entra depois do lançamento.
 - [x] **C4. [P] Habilidades**: hard skills, ferramentas e soft skills com evidência ([conteudo/habilidades.md](conteudo/habilidades.md)).
 - [x] **C5. [P] Foto**: uma foto do Gustavo para a apresentação.
-- [x] **C6. [P] Fotos de apresentações**: escolher e conferir as fotos (sem rostos de clientes, logos ou dados) e escrever as legendas.
+- [ ] **C6. [P] Fotos de apresentações** (a foto da palestra saiu em 2026-12-12; a seção fica escondida até haver outra): escolher e conferir as fotos (sem rostos de clientes, logos ou dados) e escrever as legendas.
 
 ## Etapa 1.5: redesign v0.1 (aprovado em 2026-12-11)
 

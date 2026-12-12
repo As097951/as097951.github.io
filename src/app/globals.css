@@ -1490,12 +1490,11 @@ body {
   line-height: 1;
 }
 
-/* Foto de perfil recortada, sem fundo, apoiada num bloco de cor (requisitos 5.4e) */
+/* Foto de perfil original (requisitos 5.4e) */
 .apresentacao-foto img {
-  background: color-mix(in srgb, var(--destaque) 14%, var(--fundo));
   border: 1px solid var(--borda);
-  object-fit: contain;
-  object-position: bottom center;
+  object-fit: cover;
+  object-position: center top;
 }
 .foto {
   max-width: 36rem;
