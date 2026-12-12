@@ -17,7 +17,7 @@ Base: [requisitos.md](requisitos.md) e [design.md](design.md), ambos aprovados e
   Repositório `gustavo-idalgo/gustavo-idalgo.github.io`, projeto Next.js com TypeScript, CLAUDE.md com as regras do projeto (via `init`), publicação automática no GitHub Pages e uma página "em construção" no ar.
   Atende: design 1, 2. Depende de: nada.
 
-- [ ] **T2. Base visual**
+- [x] **T2. Base visual**
   Paleta Pinho, fonte Inter, tema claro e escuro com botão de troca, foco visível e estrutura dos textos por idioma.
   Atende: design 4, 5.1, 5.2, 5.3, 5.6. Depende de: T1.
 
